@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Babyzeichen Lernboard</title>
-<meta name="claude:search" content="Ein gemeinsames Lernkarten-Board für Babyzeichen (Gebärden für Babys). Karten zeigen vorne nur den Namen und drehen sich beim Antippen um, Doppelklick bearbeitet sie; hinten stehen Beschreibung, optionales Foto und Zähler, wie oft jede Person die Gebärde gezeigt hat. Zeigt das Kind eine Gebärde zum ersten Mal, wandert die Karte automatisch in die erste Spalte und ein kurzes Feuerwerk feiert den Erfolg; das Datum des ersten Zeigens wird festgehalten. Jede Karte lässt sich als einhändig oder beidhändig einordnen. Sie werden per Drag and Drop zwischen drei Spalten verschoben: Aktive Nutzung, Trainingsphase und Backlog. Ein Zeitstrahl zeigt, wann welche Gebärde zum ersten Mal gezeigt wurde. Mit Übungsmodus zum Durchblättern der Karten wie Karteikarten. Ein Kanban-Board im Stil einer Karteikarten-Lernapp: weiße Karten auf hellem Grund, Indigo als Hauptfarbe, Grün, Orange und Grau für die Phasen.">
+<meta name="claude:search" content="Ein gemeinsames Lernkarten-Board für Babyzeichen (Gebärden für Babys). Karten zeigen vorne nur den Namen und drehen sich beim Antippen um, Doppelklick bearbeitet sie; hinten stehen Beschreibung, optionales Foto und Zähler, wie oft jede Person die Gebärde gezeigt hat. Zeigt das Kind eine Gebärde zum ersten Mal, wandert die Karte automatisch in die erste Spalte und ein kurzes Feuerwerk feiert den Erfolg; das Datum des ersten Zeigens wird festgehalten. Jede Karte lässt sich als einhändig oder beidhändig einordnen. Sie werden per Drag and Drop zwischen drei Spalten verschoben: Aktive Nutzung, Fokuswörter, Trainingsphase und Backlog. Ein Zeitstrahl zeigt, wann welche Gebärde zum ersten Mal gezeigt wurde. Ein Pflegemodus ruft nacheinander Karten ohne Beschreibung, ohne Kategorie oder ohne Foto auf. Mit Übungsmodus zum Durchblättern der Karten wie Karteikarten. Ein Kanban-Board im Stil einer Karteikarten-Lernapp: weiße Karten auf hellem Grund, Indigo als Hauptfarbe, Grün, Orange und Grau für die Phasen.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%234255ff%22/%3E%3Cg%20fill%3D%22%23fff%22%20transform%3D%22translate%286%206%29%20scale%28.75%29%22%3E%3Crect%20x%3D%2213%22%20y%3D%2220%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%2210%22/%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%225.5%22%20height%3D%2220%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2219.5%22%20y%3D%224%22%20width%3D%225.5%22%20height%3D%2222%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2226%22%20y%3D%225%22%20width%3D%225.5%22%20height%3D%2221%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%2217%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%225%22%20y%3D%2222%22%20width%3D%225.5%22%20height%3D%2215%22%20rx%3D%222.75%22%20transform%3D%22rotate%28-40%208%2029%29%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#4255ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +45,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visi
 main{padding-block:12px 56px}
 #status{color:var(--mut);margin:0 0 14px;min-height:1.5em;font-size:14px}
 #board{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:820px){#board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+@media(min-width:640px){#board{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:1080px){#board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .col{background:var(--soft);border-radius:16px;padding:14px}
 .col h2{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.2;margin:2px 4px 14px}
 .col h2 b{font-size:14px;border:2px solid var(--c);color:var(--ink);border-radius:99px;min-width:34px;padding:1px 10px;text-align:center;margin-left:auto}
@@ -122,6 +126,11 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
 .img .th{width:96px;height:96px}
 .img .th svg{width:56px;height:56px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+#form>.row{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line)}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.xbtn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;background:var(--soft);color:var(--ink)}
+.xbtn:hover{background:var(--line)}
+.care{margin:4px 0 0;font-size:14px;font-weight:700;color:#ff983a}
 .row .del{margin-right:auto;background:transparent;color:#ff725b;padding:0 8px}
 .row .del:hover{background:var(--soft)}
 .filebtn{display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;position:relative}
@@ -160,6 +169,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
     <div class="tlw"><p class="tlh">Erste Gebärden im Zeitverlauf</p><div id="tl"></div></div>
     <div class="tools">
       <button id="practice" type="button">Karteikarten üben</button>
+      <button id="care" class="ghostbtn" type="button">Karteikarten-Beschreibungen pflegen</button>
       <button id="add" class="ghostbtn" type="button">Neue Karte</button>
     </div>
   </div>
@@ -179,7 +189,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
 
 <dialog id="dlg">
   <form id="form" method="dialog">
-    <h2 id="dlgT">Neue Karte</h2>
+    <div class="dtop"><div><h2 id="dlgT">Neue Karte</h2><p class="care" id="f-care" hidden></p></div><button type="button" id="f-x" class="xbtn" aria-label="Schließen">×</button></div>
     <label>Gebärde<input id="f-title" type="text" required maxlength="80" placeholder="z. B. Milch"></label>
     <div><b>Beschreibung</b><div class="hands" id="f-hand" role="group" aria-label="Kategorie"><button type="button" data-h="ein" aria-pressed="false">Einhändig</button><button type="button" data-h="beid" aria-pressed="false">Beidhändig</button></div></div>
     <label><span class="sr">Freitext</span><textarea id="f-desc" maxlength="2000" placeholder="Wie wird die Gebärde ausgeführt?"></textarea></label>
@@ -219,6 +229,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
 const SB_URL='https://igekglnobatljtohvtrs.supabase.co',SB_KEY='sb_publishable_N-8A_A8eG9OaMgggPQgCMg_ACEIINJg';
 const PH=[
   {id:'aktiv',name:'Aktive Nutzung durch Conrad',c:'#18ae79'},
+  {id:'fokus',name:'Fokuswörter',c:'#7b61ff'},
   {id:'training',name:'Trainingsphase',c:'#ff983a'},
   {id:'backlog',name:'Backlog',c:'#98a1bd'}
 ];
@@ -297,7 +308,7 @@ function render(){
       ||`<p class="empty">${q?'Keine Treffer':'Karten hierher ziehen'}</p>`}</div></section>`;
   }).join('');
   const n=cards.length,a=cards.filter(c=>c.phase==='aktiv').length,t=cards.filter(c=>c.phase==='training').length;
-  $('#sum').innerHTML=n?`Conrad nutzt <b>${a} von ${n}</b> Gebärden, <b>${t}</b> sind gerade im Training.`:(loaded?'Noch keine Karten angelegt.':'Lernstand wird geladen …');
+  $('#sum').innerHTML=n?`Conrad nutzt <b>${a} von ${n}</b> Gebärden, <b>${cards.filter(c=>c.phase==='fokus').length}</b> sind Fokuswörter und <b>${t}</b> im Training.`:(loaded?'Noch keine Karten angelegt.':'Lernstand wird geladen …');
   $('#bar').innerHTML=n?PH.map(p=>`<i style="width:${cards.filter(c=>c.phase===p.id).length/n*100}%;background:${p.c}"></i>`).join(''):'';
   $('#starter').hidden=!(loaded&&n===0);
   drawTL();
@@ -476,6 +487,7 @@ function openEdit(id){
   $('#f-del').hidden=!c;
   if(!assets)$('.filebtn').title='Bilder hochladen ist hier nicht verfügbar';
   cnt={...((c&&c.counts)||{})};drawCnts();hnd=(c&&c.hand)||null;drawHand();$('#f-first').value=(c&&c.first)||'';drawFirst();
+  $('#f-care').hidden=!careMode;$('#f-save').textContent=careMode?'Speichern & weiter':'Speichern';
   dlg.showModal();if(!c)$('#f-title').focus();
 }
 $('#f-img').addEventListener('change',e=>{
@@ -484,10 +496,10 @@ $('#f-img').addEventListener('change',e=>{
   newFile=f;dropImg=false;preview(URL.createObjectURL(f));
 });
 $('#f-noimg').addEventListener('click',()=>{newFile=null;dropImg=true;$('#f-img').value='';preview(null)});
-$('#f-cancel').addEventListener('click',()=>dlg.close());
+$('#f-cancel').addEventListener('click',()=>{careMode=false;dlg.close()});
 $('#f-del').addEventListener('click',()=>{
   const c=byId(editing);dlg.close();if(!c)return;
-  remember(c,`„${c.title}“ gelöscht`);remove(c.id);
+  remember(c,`„${c.title}“ gelöscht`);remove(c.id);if(careMode)nextCare();
 });
 async function shrink(f){
   try{
@@ -511,13 +523,39 @@ $('#form').addEventListener('submit',async e=>{
     btn.disabled=true;btn.textContent='Lädt hoch …';
     try{c.img=await assets.upload(await shrink(newFile))}
     catch(err){toast(err&&err.message?String(err.message):'Bild-Upload hat nicht geklappt')}
-    btn.disabled=false;btn.textContent='Speichern';
+    btn.disabled=false;btn.textContent=careMode?'Speichern & weiter':'Speichern';
   }else if(dropImg)c.img=null;
   const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);
   render();save(c);dlg.close();
+  if(careMode){nextCare();return}
   toast(old?'Gespeichert':`„${c.title}“ angelegt`);
 });
 $('#add').addEventListener('click',()=>openEdit(null));
+
+/* Beschreibungen pflegen: erst fehlende Beschreibung, dann fehlende Kategorie, dann fehlendes Foto */
+let careMode=false,careSeen=new Set();
+const TIERS=[
+  {miss:c=>!(c.desc||'').trim(),label:n=>`Beschreibung fehlt · noch ${n} Karte${n===1?'':'n'} ohne Beschreibung`,focus:'#f-desc'},
+  {miss:c=>!c.hand,label:n=>`Einhändig oder beidhändig fehlt · noch ${n} Karte${n===1?'':'n'}`,focus:'#f-hand button'},
+  {miss:c=>!imgUrl(c.img),label:n=>`Foto fehlt · noch ${n} Karte${n===1?'':'n'} ohne Foto`,focus:'.filebtn input'}
+];
+function nextCare(){
+  for(const [ti,t] of TIERS.entries()){
+    const all=cards.filter(t.miss),open=all.filter(c=>!careSeen.has(ti+':'+c.id));
+    if(!open.length)continue;
+    const c=open[Math.floor(Math.random()*open.length)];careSeen.add(ti+':'+c.id);
+    openEdit(c.id);
+    $('#dlgT').textContent=c.title;$('#f-care').textContent=t.label(all.length);
+    const f=document.querySelector(t.focus);if(f)setTimeout(()=>f.focus(),50);
+    return;
+  }
+  careMode=false;
+  toast(careSeen.size?'Alles durch, es fehlt nichts mehr.':'Alle Karten sind vollständig gepflegt.');
+}
+$('#care').addEventListener('click',()=>{careMode=true;careSeen=new Set();nextCare()});
+const endCare=()=>{careMode=false;dlg.close()};
+$('#f-x').addEventListener('click',endCare);
+dlg.addEventListener('cancel',()=>{careMode=false});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('#seed').addEventListener('click',()=>{
   $('#seed').disabled=true;
@@ -537,7 +575,7 @@ function showCard(){
   $('#p-use').hidden=c.phase==='aktiv';
 }
 $('#practice').addEventListener('click',()=>{
-  const tr=cards.filter(c=>c.phase==='training');
+  const tr=cards.filter(c=>c.phase==='fokus'||c.phase==='training');
   pool=(tr.length?tr:cards).slice();
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   if(!pool.length){toast('Legt zuerst Karten an');return}
