@@ -122,11 +122,37 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
 .shown{list-style:none;margin:2px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:2px;font-size:14px;color:var(--mut)}
 .shown li{display:flex;justify-content:space-between;gap:10px}
 .shown b{color:var(--ink);min-width:2ch;text-align:right}
+.shown li.kid{color:var(--ink);font-weight:700;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.shown li.kid b{color:#18ae79;font-size:16px}
+.cnt.kid{padding-bottom:10px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.cnt.kid .inc{background:color-mix(in srgb,#18ae79 12%,var(--soft))}
+.cnt.kid .inc:hover{border-color:#18ae79}
+.cnt.kid .inc b{background:#18ae79}
 .img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .img .th{width:96px;height:96px}
 .img .th svg{width:56px;height:56px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 #form>.row{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line)}
+.statsbtn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.stats{padding-block:24px 56px}
+.stats .wrap{display:grid;gap:16px}
+.sgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scard{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .06);display:grid;gap:8px;align-content:start}
+.scard h2{font-size:20px}
+.big{font-size:40px;line-height:1.05;font-weight:800}
+.big small{font-size:18px;color:var(--mut);font-weight:700}
+.pbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--pri)}
+table.rank{width:100%;border-collapse:collapse;font-size:16px}
+table.rank th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.rank td{padding:10px 8px;border-bottom:1px solid var(--line)}
+table.rank td:first-child{width:3ch;color:var(--mut);font-weight:700}
+table.rank td:last-child,table.rank th:last-child{text-align:right;font-weight:800}
+table.rank tr.lead td{color:var(--pri)}
+#back{justify-self:start}
+.big{margin:4px 0}
+body.instats header.hero,body.instats #mainview,body.instats #q{display:none}
 .dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .xbtn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;background:var(--soft);color:var(--ink)}
 .xbtn:hover{background:var(--line)}
@@ -160,7 +186,19 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
 </style>
 </head>
 <body>
-<div class="top band"><div class="wrap"><div class="logo"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><rect x="13" y="20" width="22" height="22" rx="10"/><rect x="13" y="7" width="5.5" height="20" rx="2.75"/><rect x="19.5" y="4" width="5.5" height="22" rx="2.75"/><rect x="26" y="5" width="5.5" height="21" rx="2.75"/><rect x="32" y="10" width="5" height="17" rx="2.5"/><rect x="5" y="22" width="5.5" height="15" rx="2.75" transform="rotate(-40 8 29)"/></g></svg></span><b>Babyzeichen</b></div><input id="q" type="search" placeholder="Karte suchen" aria-label="Karte suchen"></div></div>
+<div class="top band"><div class="wrap"><div class="logo"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><rect x="13" y="20" width="22" height="22" rx="10"/><rect x="13" y="7" width="5.5" height="20" rx="2.75"/><rect x="19.5" y="4" width="5.5" height="22" rx="2.75"/><rect x="26" y="5" width="5.5" height="21" rx="2.75"/><rect x="32" y="10" width="5" height="17" rx="2.5"/><rect x="5" y="22" width="5.5" height="15" rx="2.75" transform="rotate(-40 8 29)"/></g></svg></span><b>Babyzeichen</b></div><input id="q" type="search" placeholder="Karte suchen" aria-label="Karte suchen"><button id="statsbtn" type="button" class="ghostbtn statsbtn">Stats</button></div></div>
+<section class="band stats" id="stats" hidden>
+  <div class="wrap">
+    <button id="back" type="button" class="ghostbtn">← Zurück zum Board</button>
+    <h1>Statistik</h1>
+    <p class="sum">Wer aus der Familie zeigt Conrad die meisten Gebärden?</p>
+    <div class="sgrid" id="st-care"></div>
+    <div class="sgrid">
+      <div class="scard"><h2>Verschiedene Zeichen</h2><p class="small">Anzahl der Karten, bei denen die Person mindestens einmal gezählt hat</p><table class="rank" id="st-distinct"></table></div>
+      <div class="scard"><h2>Alle Zähler zusammen</h2><p class="small">Summe aller Zählerstände über alle Karten</p><table class="rank" id="st-total"></table></div>
+    </div>
+  </div>
+</section>
 <header class="hero band">
   <div class="wrap">
     <h1>Conrads Gebärden</h1>
@@ -174,7 +212,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bot
     </div>
   </div>
 </header>
-<main class="band">
+<main class="band" id="mainview">
   <div class="wrap">
     <p id="status">Verbinde mit der Datenbank …</p>
     <p class="hintline">Antippen dreht eine Karte um, Doppelklick bearbeitet sie. Zum Verschieben am Handy kurz gedrückt halten und ziehen.</p>
@@ -253,7 +291,7 @@ function sorted(ph){
 }
 function shown(c){
   const m=c.counts||{};
-  return (deDate(c.first)?`<p class="when">Zuerst gezeigt am ${deDate(c.first)}</p>`:'')+`<ul class="shown">${WHO.map(([k,n])=>`<li><span>Gezeigt durch ${n}</span><b>${Number(m[k])||0}</b></li>`).join('')}</ul>`;
+  return (deDate(c.first)?`<p class="when">Zuerst gezeigt am ${deDate(c.first)}</p>`:'')+`<ul class="shown">${WHO.map(([k,n])=>`<li${k==='conrad'?' class="kid"':''}><span>Gezeigt durch ${n}</span><b>${Number(m[k])||0}</b></li>`).join('')}</ul>`;
 }
 function cardHtml(c){
   const id=esc(c.id);
@@ -300,6 +338,20 @@ function drawTL(){
   tl.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zeitstrahl der zuerst gezeigten Gebärden"><line x1="${L}" x2="${R}" y1="${ay}" y2="${ay}" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>${ticks}${lab}${dots}</svg>`;
 }
 const tro=new ResizeObserver(()=>drawTL());tro.observe(tl);
+const ADULTS=[['lisa','Lisa'],['norbert','Norbert'],['patricia','Patricia'],['johann','Johan']];
+function rankTable(el,vals){
+  const rows=ADULTS.map(([k,n])=>({n,v:vals(k)})).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n));
+  const best=rows[0]?.v||0;let r=0,prev=null;
+  el.innerHTML='<thead><tr><th>Platz</th><th>Person</th><th>Anzahl</th></tr></thead><tbody>'+rows.map((x,i)=>{if(x.v!==prev){r=i+1;prev=x.v}return `<tr${x.v===best&&best>0?' class="lead"':''}><td>${r}.</td><td>${x.n}</td><td>${x.v}</td></tr>`}).join('')+'</tbody>';
+}
+function drawStats(){
+  const st=$('#st-distinct');if(!st)return;
+  const n=cards.length,dn=cards.filter(c=>(c.desc||'').trim()).length,fn=cards.filter(c=>imgUrl(c.img)).length;
+  $('#st-care').innerHTML=[['Mit Beschreibung',dn],['Mit Foto',fn]].map(([t,v])=>`<div class="scard"><h2>${t}</h2><p class="big">${v} <small>von ${n} Zeichen</small></p><div class="pbar"><i style="width:${n?v/n*100:0}%"></i></div></div>`).join('');
+  rankTable(st,k=>cards.filter(c=>(Number((c.counts||{})[k])||0)>0).length);
+  rankTable($('#st-total'),k=>cards.reduce((s,c)=>s+(Number((c.counts||{})[k])||0),0));
+}
+function showView(){const on=location.hash==='#stats';document.body.classList.toggle('instats',on);$('#stats').hidden=!on;if(on){drawStats();scrollTo(0,0)}}
 function render(){
   board.innerHTML=PH.map(p=>{
     const list=sorted(p.id);
@@ -311,7 +363,7 @@ function render(){
   $('#sum').innerHTML=n?`Conrad nutzt <b>${a} von ${n}</b> Gebärden, <b>${cards.filter(c=>c.phase==='fokus').length}</b> sind Fokuswörter und <b>${t}</b> im Training.`:(loaded?'Noch keine Karten angelegt.':'Lernstand wird geladen …');
   $('#bar').innerHTML=n?PH.map(p=>`<i style="width:${cards.filter(c=>c.phase===p.id).length/n*100}%;background:${p.c}"></i>`).join(''):'';
   $('#starter').hidden=!(loaded&&n===0);
-  drawTL();
+  drawTL();drawStats();
 }
 
 async function save(c){
@@ -433,7 +485,7 @@ const HAND={ein:'Einhändig',beid:'Beidhändig'};
 function drawHand(){for(const b of document.querySelectorAll('#f-hand button'))b.setAttribute('aria-pressed',String(b.dataset.h===hnd))}
 $('#f-hand').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;hnd=hnd===b.dataset.h?null:b.dataset.h;drawHand();if(hnd){const t=$('#f-desc');t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
 function drawCnts(){
-  $('#f-cnts').innerHTML=WHO.map(([k,n])=>`<div class="cnt"><button type="button" class="inc" data-k="${k}" data-d="1" aria-label="Gezeigt durch ${n}, plus eins"><span>Gezeigt durch ${n}</span><b id="cnt-${k}">${cnt[k]||0}</b></button><button type="button" class="minus" data-k="${k}" data-d="-1" aria-label="${n} minus eins (Korrektur)">−</button></div>`).join('');
+  $('#f-cnts').innerHTML=WHO.map(([k,n])=>`<div class="cnt${k==='conrad'?' kid':''}"><button type="button" class="inc" data-k="${k}" data-d="1" aria-label="Gezeigt durch ${n}, plus eins"><span>Gezeigt durch ${n}</span><b id="cnt-${k}">${cnt[k]||0}</b></button><button type="button" class="minus" data-k="${k}" data-d="-1" aria-label="${n} minus eins (Korrektur)">−</button></div>`).join('');
 }
 $('#f-cnts').addEventListener('click',e=>{
   const b=e.target.closest('button[data-k]');if(!b)return;
@@ -531,6 +583,9 @@ $('#form').addEventListener('submit',async e=>{
   toast(old?'Gespeichert':`„${c.title}“ angelegt`);
 });
 $('#add').addEventListener('click',()=>openEdit(null));
+$('#statsbtn').addEventListener('click',()=>{location.hash='stats'});
+$('#back').addEventListener('click',()=>{location.hash='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}showView()});
+addEventListener('hashchange',showView);showView();
 
 /* Beschreibungen pflegen: erst fehlende Beschreibung, dann fehlende Kategorie, dann fehlendes Foto */
 let careMode=false,careSeen=new Set();
