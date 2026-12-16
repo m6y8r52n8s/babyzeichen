@@ -69,8 +69,8 @@ main{padding-block:12px 56px}
 .card .turn{color:var(--mut);font-size:20px;line-height:1}
 .card.back{grid-template-columns:minmax(0,1fr);gap:10px;border-bottom-color:var(--c);animation:flipin .35s ease-out}
 .card.front.was{animation:flipin .35s ease-out}
-.card.back .pic{border-radius:6px;overflow:hidden;background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center}
-.card.back .pic img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.card.back .pic{border-radius:6px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.card.back .pic img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .card.back h3{font-size:16px;color:var(--mut)}
 .card.back p{display:block;-webkit-line-clamp:unset;overflow:visible;margin:0;font-size:16px;color:var(--ink);white-space:pre-line}
 .card{touch-action:manipulation}
@@ -173,6 +173,8 @@ body.instats header.hero,body.instats #mainview,body.instats #q{display:none}
 .face p{margin:0;max-width:48ch;font-size:18px}
 .face .th{width:min(200px,40vw);height:min(200px,40vw)}
 .face .th svg{width:50%;height:50%}
+.face .th:has(img){width:min(320px,70vw);height:auto;max-height:45vh;background:none}
+.face .th img{object-fit:contain;max-height:45vh;height:auto}
 .hint{font-size:14px;color:var(--mut)}
 .nav{display:flex;justify-content:center;align-items:center;gap:18px}
 .nav button{width:56px;height:56px;padding:0;border-radius:50%;font-size:24px;line-height:1}
@@ -298,12 +300,15 @@ function cardHtml(c){
   if(open.has(c.id))return `<article class="card back" data-id="${id}" tabindex="0" aria-label="${esc(c.title)}, Rückseite">${imgUrl(c.img)?`<div class="pic"><img src="${esc(imgUrl(c.img))}" alt=""></div>`:''}<h3>${esc(c.title)}</h3>${HAND[c.hand]?`<span class="chip">${HAND[c.hand]}</span>`:''}<p>${c.desc?esc(c.desc):'Noch keine Beschreibung.'}</p>${shown(c)}</article>`;
   return `<article class="card front${flipped===c.id?' was':''}" data-id="${id}" tabindex="0" aria-label="${esc(c.title)}, zum Umdrehen antippen"><h3>${esc(c.title)}</h3><span class="turn" aria-hidden="true">↻</span></article>`;
 }
-function toggle(id){
-  if(open.has(id))open.delete(id);else open.add(id);
-  flipped=id;
+function redraw(id,focus){
   const el=board.querySelector(`.card[data-id="${CSS.escape(id)}"]`),c=byId(id);
-  if(el&&c){const t=document.createElement('div');t.innerHTML=cardHtml(c);const n=t.firstElementChild;el.replaceWith(n);n.focus()}
-  flipped=null;
+  if(el&&c){const t=document.createElement('div');t.innerHTML=cardHtml(c);const n=t.firstElementChild;el.replaceWith(n);if(focus)n.focus()}
+}
+function toggle(id){
+  const others=[...open].filter(x=>x!==id);
+  if(open.has(id))open.delete(id);else{open.clear();open.add(id)}
+  for(const o of others)redraw(o,false);
+  flipped=id;redraw(id,true);flipped=null;
 }
 const tl=$('#tl'),MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const pdate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
