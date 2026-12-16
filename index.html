@@ -257,7 +257,6 @@ body.instats header.hero,body.instats #mainview,body.instats #q{display:none}
     <div class="ptop"><h2>Karteikarten</h2><button type="button" id="p-close" class="ghostbtn">Schließen</button></div>
     <div class="flip" id="flip" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div>
     <div class="nav"><button type="button" id="p-prev" class="ghostbtn" aria-label="Vorherige Karte">‹</button><b id="pinfo"></b><button type="button" id="p-next" class="ghostbtn" aria-label="Nächste Karte">›</button></div>
-    <div class="row" style="justify-content:center"><button type="button" id="p-use" hidden>Conrad nutzt sie schon</button></div>
   </div>
 </dialog>
 
@@ -632,7 +631,6 @@ function showCard(){
   $('#ff').innerHTML=`<h3>${esc(c.title)}</h3><span class="hint">Zum Umdrehen tippen</span>`;
   $('#fb').innerHTML=`<div class="th">${thumb(c)}</div>${HAND[c.hand]?`<span class="chip">${HAND[c.hand]}</span>`:''}<p>${c.desc?esc(c.desc):'Noch keine Beschreibung.'}</p>`;
   $('#p-prev').disabled=pi===0;$('#p-next').disabled=pi>=pool.length-1;
-  $('#p-use').hidden=c.phase==='aktiv';
 }
 $('#practice').addEventListener('click',()=>{
   const tr=cards.filter(c=>c.phase==='fokus'||c.phase==='training');
@@ -648,12 +646,6 @@ $('#p-next').addEventListener('click',()=>go(pi+1));
 pdlg.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')go(pi-1);else if(e.key==='ArrowRight')go(pi+1);
   else if((e.key===' '||e.key==='Enter')&&e.target===flip){e.preventDefault();flip.classList.toggle('on')}
-});
-$('#p-use').addEventListener('click',()=>{
-  const c=byId(pool[pi].id);if(!c)return;
-  const old={...c};const l=cards.filter(x=>x.phase==='aktiv');
-  c.phase='aktiv';c.pos=l.length?Math.max(...l.map(x=>x.pos))+1:0;pool[pi]=c;
-  save(c);render();remember(old,`„${c.title}“ → Aktive Nutzung`);$('#p-use').hidden=true;
 });
 $('#p-close').addEventListener('click',()=>pdlg.close());
 
