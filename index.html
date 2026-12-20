@@ -2,1383 +2,757 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Songbook</title>
-<meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Songbook">
-<style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(atkinson-hyperlegible-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:700;font-display:swap;src:url(atkinson-hyperlegible-latin-700-italic.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(courier-prime-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-style:italic;font-weight:400;font-display:swap;src:url(courier-prime-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(courier-prime-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-style:italic;font-weight:700;font-display:swap;src:url(courier-prime-latin-700-italic.woff2) format('woff2')}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babyzeichen Lernboard</title>
+<meta name="claude:search" content="Ein gemeinsames Lernkarten-Board für Babyzeichen (Gebärden für Babys). Karten zeigen vorne nur den Namen und drehen sich beim Antippen um, Doppelklick bearbeitet sie; hinten stehen Beschreibung, optionales Foto und Zähler, wie oft jede Person die Gebärde gezeigt hat. Zeigt das Kind eine Gebärde zum ersten Mal, wandert die Karte automatisch in die erste Spalte und ein kurzes Feuerwerk feiert den Erfolg; das Datum des ersten Zeigens wird festgehalten. Jede Karte lässt sich als einhändig oder beidhändig einordnen. Sie werden per Drag and Drop zwischen drei Spalten verschoben: Aktive Nutzung, Fokuswörter, Trainingsphase und Backlog. Ein Zeitstrahl zeigt, wann welche Gebärde zum ersten Mal gezeigt wurde. Ein Pflegemodus ruft nacheinander Karten ohne Beschreibung, ohne Kategorie oder ohne Foto auf. Fotos lassen sich mit dem Finger bemalen. Mit Übungsmodus zum Durchblättern der Karten wie Karteikarten. Ein Kanban-Board im Stil einer Karteikarten-Lernapp: weiße Karten auf hellem Grund, Indigo als Hauptfarbe, Grün, Orange und Grau für die Phasen.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%234255ff%22/%3E%3Cg%20fill%3D%22%23fff%22%20transform%3D%22translate%286%206%29%20scale%28.75%29%22%3E%3Crect%20x%3D%2213%22%20y%3D%2220%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%2210%22/%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%225.5%22%20height%3D%2220%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2219.5%22%20y%3D%224%22%20width%3D%225.5%22%20height%3D%2222%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2226%22%20y%3D%225%22%20width%3D%225.5%22%20height%3D%2221%22%20rx%3D%222.75%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%2217%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%225%22%20y%3D%2222%22%20width%3D%225.5%22%20height%3D%2215%22%20rx%3D%222.75%22%20transform%3D%22rotate%28-40%208%2029%29%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAMe0lEQVR4AeydDXAV1RXH/0JCg3wmIEZAoIAgIB8VsBVsRRhtS5URhlKlSJVCiYUKCgKGD6PyjRjoqDhAIQIWq2AZp1LbDuK0StvUaqQFxxEKgwpRlM8EAqFJz/ZJeO9l39vdm9299+49mcvb3bvn3nPu//x4u3v3vbf1Bv+wmgsrYKtAPfAfK5BCAYYjhTBcDTAcTEFKBRiOlNLwDoaDGUipAMORUhrewXAIMGBKE4bDlEwLjJPhEBDNlCYMhymZFhgnwyEgmilNGA5TMi0wToZDQDRTmjAcpmRaYJy+wiHgn5sorADDoXByZIfGcMjOgML+GQ6FkyM7NIZDdgYU9s9wKJwc2aExHLIzoLB/hkN2chT2z3AonBzZoTEcsjOgsH+GQ+HkyA6N4ZCdAYX9MxwKJ0d2aAyH7Awo7J/hUDg5skNTFw7ZyrB//q4sM5BaAX7nSK2N8XvMhaNePVzdGh3bIyPDeApSCGAiHLcMwHOLsX0TilZgzTJs34j1hRh5ewqFDK42C45Gl2P2FMyZims6IvPiG0b9+mjXBvePxbK5aJljMAu1hm4WHHOnYvDAWhpcrLi+JwoLkPW1i9t2y04dMOQmjBqGgf3RJtfOIkJ1BsFxx63o38chda1zMe5ue5uhg/G7DVi9FPkPYOIYPP4wNvwS655C5w729lJq/XVqChxXXYm8e1xJN/x76NE1wbJ5U8yfgWl5aJiVUE8b7dvimYW4+07Q6S1tRqyYAsegG5FVK7W2uaQ0/2BIwp6fjcGN/RJq4jfoYmf8aNz8rfi6iKybAkd2cw8Jy4kz7tcb3x3k3PaB8WiR7Wyml4UpcMTn2zFD8cajhzuaWwZNG+O2m62VKP3TG47s5rj1O6B3dTonmDXZOvb37WWfnepq+3rb2hrbzEx062xrYlPZ7RqbSq2rNIaD5rKKChFjgs4JYpQsnePndEXnDmjQwG1+r+uKyy5za6yFnZZw1MxlNW5kIzJNV/xqOQgdm30eq7p7eTNo1hRtr0KU/rSE44Y+6eayKD0ETd7Y+OksqhMpZWe8tfJq76330K31g4POFqeMd9aJJsKJD2c7tkitgH5w0IVlk8apBxS3h6Yr0s+Fx9nyqo0C+sHRyfV0NU1nfb2dzZi5yqUC+sFBVxAux0ZmnozJnku8AvrBkd0sPn6H9SuvcDAIYTfdkbm2M+gKKwRf/rrQDw5/xx9cb5kZ1s3bF5627uXSzblXi7D5WUy614drqOBiTuqZ4UgSxJ/NLh2xdrn1sY/cVpc6bNUSI4aC5mB6d79UqfAaf/o8gOTQLMv8mSknxAiXgul63KXjdw7/6Zg6wSH3dJfOzVSN/5F57JHh8CiYk3l2c1cz9wP7Q4WT5fSjYTjS6+N5r/uLZ083bjzH4UcDhsMPFeP6cA+H+9m8uO5DXWU4fJa7QabbDt1buu3RbzuGw29FI9Qfw+E9mca0YDiMSbX3gTIc3jUzpgXDYUyqvQ+U4fCumTEtGA5jUu19oAyHd82MacFwGJNq7wP1Ew7v3rmF0gowHEqnR25wDIdc/ZX2znAonR65wTEccvVX2jvDoXR65AbHcMjVX2nvDIfk9KjsnuFQOTuSY2M4JCdAZfcMh012GmahUwfkxP2moI2RAVUMh02S2+Rav1T88mrM+LnNXnOqjIAjKwu5CnzdXjuqIg5H/fr4yShsWY3uXcB/XhWIOBzDbsPYkTa/We5VJjPtlYXDn3Twb4LVRceIw1EXabgtw+EnAzlefpLKT8fB9MVw+KnronzkZPvZody+QoKjSWP07WU9ZK9XN7njDdZ7i+xIPTshcDhotnHaRGxbh6VzrIfsFT6G1zZiyexoPr2G0FP/u/MUpMsSLBxdO1kPQhua+OAjuoLo1xvzHsJ9d7kMks3kKBAgHC1zsOgRpLlDMWaE9RRPOeOOplefRxUUHJkZWDALzZo6hHvLAEy8x8EmaffHh5MqeDMoBYKCY9AAuPwBpFF3uHqIWo0A+w7WrOq98sFHqscfFBx9engY+bQ8uL+K2R8VONSnPCg4rrvWAxz162H+TNCNcjdtdu7Ckc/dGCpts3sv1D8+BgWH16edNbrcutZtbPdYrqQkl5Vj/grUPKMvaa8Wm5UX8ORzGkQaFBxfHvM8+NxWWPgI6Ca7Y8t9B3Ch0tFKXYPNv8WnpeqGVxNZYHCcqHHhYaVHF8yc5Gz/jZ7IdP2Ljs7dhWjxn0MYPx3Pvxyiyzq4CgqO7TsEgxpyE348wqFt/z4OBsm7ZW+X7MGjT2LMZEyYjgOHZEfj2n9QcLz7L/zpz66jSDQcdxe+/c3EqsStG3SDg+65vFWs33l0UHBQNp9ejyOf0VKk5P8CNPVu2/Lq1qBiu0vZSgqYirLhpQosQDjosmLWQpR7fDRrLNAGDaypd5qAj23Gv2r6aVAdww4QDsroJ0cwdxmqqmjVc6Gpd7qRS3fpklqmuVmTZKnUpo5hBwsHpef9PXimiJYipX1bPP4wkqZMspuLdCW9jY5hBw4HZWXb6xC+eOnbC5PupT4uFU2/gaJj2GHAQYktXI2Sf9NSpAz/fsKdOR3fn2nY+oWNsB4AWFVtnXwI302gO3PX9ySFraKjyhS3jmGH9M5B6pw5i1kLBC9e6M4cnXy0a0PdgO7CWAvd/ukYdnhwUDZLj1rvH/8VunhpmGXdmWvahLrhEpICocJBY6KLFzr/oBWBckULLM4XaMdNBBUIGw4K8/dvYOtrtBQpNG1ae+ZDpCNu40IBCXBQVKs24B8ltBQpGRkirbiNgAJy4KiuRsFyHPxEIGBuEp4CcuCg8VWcsy5eTpfRqmZFLNzjJ8XayWwlDQ4a9NEvMXsJLlyg1eiXY0KffpKri0w4aOR7PsTSVbSMfin9XL8xSoaDBNvxF2zeRsuIF37nEEzw2l9j1zuCbXVpdpwPK8KpeqIw4hcve5X/flvt3Mk/rMRiOl9pXbycOBXbcnit1O0ctvwM1P/yY23RVYGDIqOLl/xFqKig1XRl/0G8VZzOQMF9xSUKBuUcko9wODtztPhwP6bMQ5pzt1OnUfAU3i527EktA+0CjsmnFhwU076DuH8W3t9Lqwnl/HlsegWjJ+FwKYrfg0ZHFgr17+8ljEWXDeXgIOG+OIaHCnD7WMxZgqKXsHItJs/GsPuw/kWc/f9Bp/wshD9XRv2HXCjUM2dD9umPOxXhiI2MOPjrP7FxC179o3U2V1kZq/7qdcUaiH0u5Kv2YS0oyMI1YTnz24+6cKQfaelR8Q8tp+/Z373bd+Czo/52GV5vusJBCtERh05EaEXZQuEV/UbZ6JwD0xiOEyexdbvzCCVaUHguZ24kBpnGtcZw0KjojOTQp7RUsVBgFJ5TZErv1xuOc+cxbxnKhL6OG2haKCQKjMIL1EvQnesNB6nz8WEsXCn4dVxqHkSpqrJCosCC6DzMPrWHg8SiKaZNW2mpSqFgKCRVoqlDHFGAg4a/YQv+9i4t5RcKg4KRH4cfEUQEjupqzF6MdS+CVvyQRaQPck1zuBQGrYi0V69NROCICfvCK9b5acW52Faor3RTns5A6e5PqF4DdhYpOEirXe9gylyE/IFNcjcpP4IfZlMVDsqzaKH7uj+dbh1iyspFu3DdjlzQoYTcReDapPagIwgHDbKiAnSIofv79D5PN/CoxvdC3da4IHe+969Ch9GEI6YsnQfQf2tC5PmX8NGBWJ0Pr/TORB1St3T+Sy586FHVLqIMR0zzU6dB15Z5MzFyApY+izd3QeBrdtSEGlJz6mTiDKtD6jbWf4Rfow9HTfKOn8Qf3sQTK3DnOPwoDw8+arFCx5033kbJnuSyc5d1YFq2Cg8WWMbUhBpSc+qkpsPIrxgER3wuvziG3R9YrNBxZ8FKTHssucxfYZ3Svr4Tu/eCjOPbmrNuKBzmJLguI2U46qKeYm39Dofh8FvRCPXHcEQomX4PheHwW9EI9cdwRCiZfg+F4fBb0Qj1x3BEKJl+D4Xh8FvRCPVnBBwRyleoQ2E4QpVbL2cMh175CjVahiNUufVyxnDola9Qo2U4QpVbL2cMh175CjVahiNUuTVyRqEyHCQCF3sFGA57XbiWFGA4SAQu9gowHPa6cC0pwHCQCFzsFWA47HXhWlKA4SARuNgrwHDY65K61qA9DIdByfY6VIbDq2IG2TMcBiXb61AZDq+KGWTPcBiUbK9DZTi8KmaQPcNhULK9DtU/OLx6ZnvlFWA4lE+RvAAZDnnaK++Z4VA+RfICZDjkaa+8Z4ZD+RTJC/B/AAAA//+oZnDSAAAABklEQVQDAAnWTw7SNxOrAAAAAElFTkSuQmCC">
+<meta name="theme-color" content="#4255ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--bg:#ffffff;--bar:#f3f1ec;--ink:#151515;--mute:#6b6b6b;--chord:var(--ink);--accent:#c0392b;--line:#dedad2;--btn:#ffffff;--on:#151515;--onink:#fff}
-:root,:root[data-theme]{color-scheme:only light}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0a092d);--ink:light-dark(#2e3856,#f6f7fb);--mut:light-dark(#586380,#a8b1cf);--card:light-dark(#ffffff,#2e3856);--line:light-dark(#d9dde8,#4a5578);--soft:light-dark(#edeff4,#1a1d43);--pri:#4255ff;--prih:#423ed8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;margin:0}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--card);border-bottom:1px solid var(--line);min-height:64px;display:flex;align-items:center}
+.top .wrap{width:100%;display:flex;gap:12px;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-right:auto}
+.logo span{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+#q{font:inherit;font-size:16px;min-height:44px;border-radius:99px;border:2px solid transparent;padding:0 18px;width:min(360px,45vw);background:var(--soft);color:var(--ink)}
+#q:focus{border-color:var(--pri);outline:none;background:var(--card)}
+#q::placeholder{color:var(--mut)}
+header.hero{padding-block:28px 8px}
+header.hero .wrap{display:grid;gap:14px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05}
+.sum{font-size:17px;margin:0;color:var(--mut)}
+.sum b{color:var(--ink)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft);gap:3px}
+.bar i{display:block;height:100%;transition:width .4s}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:8px;border:0;cursor:pointer;background:var(--pri);color:#fff}
+button:hover{background:var(--prih)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible,.flip:focus-visible,label.seg:focus-within{outline:3px solid #ffcd1f;outline-offset:2px}
+.ghostbtn{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.ghostbtn:hover{background:var(--soft)}
+main{padding-block:12px 56px}
+#status{color:var(--mut);margin:0 0 14px;min-height:1.5em;font-size:14px}
+#board{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){#board{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:1080px){#board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.col{background:var(--soft);border-radius:16px;padding:14px}
+.col h2{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.2;margin:2px 4px 14px}
+.col h2 b{font-size:14px;border:2px solid var(--c);color:var(--ink);border-radius:99px;min-width:34px;padding:1px 10px;text-align:center;margin-left:auto}
+.col h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.list{display:grid;gap:12px;min-height:80px}
+.empty{margin:0;padding:24px 10px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:8px}
+.list:has(.slot) .empty{display:none}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:14px;align-items:center;background:var(--card);border-radius:8px;padding:14px 14px 14px 18px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .08);border-bottom:4px solid transparent;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .15s}
+.card:hover{border-bottom-color:var(--c)}
+.card h3{font-size:18px;line-height:1.25}
+.card p{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p i{font-style:normal;opacity:.85}
+.th{width:64px;height:64px;border-radius:8px;overflow:hidden;background:var(--soft);display:grid;place-items:center;--c:var(--pri)}
+.th img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.th svg{width:40px;height:40px;opacity:.7}
+.src{display:none}
+.card .th{order:2}
+.card.front{grid-template-columns:minmax(0,1fr) auto;min-height:72px}
+.card.front h3{font-size:20px}
+.card .turn{color:var(--mut);font-size:20px;line-height:1}
+.card.back{grid-template-columns:minmax(0,1fr);gap:10px;border-bottom-color:var(--c);animation:flipin .35s ease-out}
+.card.front.was{animation:flipin .35s ease-out}
+.card.back .pic{border-radius:6px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.card.back .pic img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.card.back h3{font-size:16px;color:var(--mut)}
+.card.back p{display:block;-webkit-line-clamp:unset;overflow:visible;margin:0;font-size:16px;color:var(--ink);white-space:pre-line}
+.card{touch-action:manipulation}
+.hintline{color:var(--mut);font-size:14px;margin:0 0 14px}
+@keyframes flipin{from{transform:perspective(900px) rotateY(-90deg)}to{transform:perspective(900px) rotateY(0)}}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
-button,select{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer}
-button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.slot{border-radius:8px;background:color-mix(in srgb,var(--c) 18%,transparent);border:2px dashed var(--c)}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 16px 32px rgb(0 0 0 / .22);margin:0;border-bottom-color:var(--c)}
+body.dragging{cursor:grabbing}
+.starter{margin-top:20px;background:var(--card);border-radius:16px;padding:24px;display:grid;gap:10px;max-width:640px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .08)}
+.starter p{margin:0;color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0 / .3)}
+dialog::backdrop{background:rgb(10 9 45 / .55)}
+dialog form,.pr{padding:24px;display:grid;gap:16px}
+dialog h2{font-size:24px}
+label{display:grid;gap:6px;font-weight:700}
+input[type=text],textarea{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px 6px 0 0;padding:10px 12px}
+input[type=text]:focus,textarea:focus{border-bottom-color:#ffcd1f;outline:none}
+textarea{min-height:110px;resize:vertical}
+.segs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+label.seg{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);cursor:pointer;line-height:1.2}
+label.seg:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+label.seg input{accent-color:var(--c);width:18px;height:18px;flex:none}
+.cnts{display:grid;gap:8px;margin-top:6px}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:stretch}
+.cnt .inc{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;background:var(--soft);color:var(--ink);border:2px solid transparent;font-weight:600;text-align:left}
+.cnt .inc:hover{border-color:var(--pri);background:var(--soft)}
+.cnt .inc b{background:var(--pri);color:#fff;border-radius:99px;min-width:44px;padding:4px 10px;text-align:center;font-size:18px}
+.cnt .inc.pop b{animation:pop .25s}
+
+.fw{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:100}
+@keyframes pop{50%{transform:scale(1.25)}}
+.cnt .minus{padding:0;min-height:52px;font-size:22px;line-height:1;background:var(--card);color:var(--mut);border:2px solid var(--line)}
+.hands{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.hands button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:0 18px}
+.hands button:hover{background:var(--soft)}
+.hands button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chip{justify-self:start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:color-mix(in srgb,var(--pri) 14%,var(--card));color:var(--ink)}
+.first{background:color-mix(in srgb,#18ae79 12%,var(--card));border:2px solid #18ae79;border-radius:8px;padding:12px 14px}
+input[type=date]{font:inherit;font-size:16px;min-height:44px;border:0;border-bottom:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px 6px 0 0;padding:6px 12px;max-width:220px}
+.when{margin:0;font-size:14px;font-weight:700;color:#18ae79}
+.tlw{background:var(--card);border-radius:12px;padding:12px 14px 6px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .06)}
+.tlh{margin:0;font-weight:700;font-size:15px}
+#tl svg{display:block;width:100%;overflow:visible}
+#tl .w{font-weight:700;font-size:14px;fill:var(--ink)}
+#tl .d{font-size:13px;fill:var(--mut)}
+.tlempty{margin:8px 0 10px;color:var(--mut);font-size:14px}
+.shown{list-style:none;margin:2px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:2px;font-size:14px;color:var(--mut)}
+.shown li{display:flex;justify-content:space-between;gap:10px}
+.shown b{color:var(--ink);min-width:2ch;text-align:right}
+.shown li.kid{color:var(--ink);font-weight:700;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.shown li.kid b{color:#18ae79;font-size:16px}
+.cnt.kid{padding-bottom:10px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.cnt.kid .inc{background:color-mix(in srgb,#18ae79 12%,var(--soft))}
+.cnt.kid .inc:hover{border-color:#18ae79}
+.cnt.kid .inc b{background:#18ae79}
+.img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.img .th{width:96px;height:96px}
+.img .th svg{width:56px;height:56px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+#form>.row{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line)}
+.statsbtn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.stats{padding-block:24px 56px}
+.stats .wrap{display:grid;gap:16px}
+.sgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scard{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .06);display:grid;gap:8px;align-content:start}
+.scard h2{font-size:20px}
+.big{font-size:40px;line-height:1.05;font-weight:800}
+.big small{font-size:18px;color:var(--mut);font-weight:700}
+.pbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--pri)}
+table.rank{width:100%;border-collapse:collapse;font-size:16px}
+table.rank th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.rank td{padding:10px 8px;border-bottom:1px solid var(--line)}
+table.rank td:first-child{width:3ch;color:var(--mut);font-weight:700}
+table.rank td:last-child,table.rank th:last-child{text-align:right;font-weight:800}
+table.rank tr.lead td{color:var(--pri)}
+#back{justify-self:start}
+.big{margin:4px 0}
+body.instats header.hero,body.instats #mainview,body.instats #q{display:none}
+.drawdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;padding:0;background:#15151f;color:#fff}
+.dwrap{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(12px,env(safe-area-inset-left)) 10px;padding-top:max(10px,env(safe-area-inset-top));background:#22222e}
+.dsp{flex:1}
+.dbtn{background:#33334a;color:#fff}
+.dbtn:hover{background:#44445e}
+.dbtn:disabled{opacity:.4}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatches button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid #22222e;box-shadow:0 0 0 2px #55556e}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+.dstage{display:grid;place-items:center;overflow:hidden;padding:8px}
+#dcv{touch-action:none;display:block;background:#fff;cursor:crosshair}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.xbtn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;background:var(--soft);color:var(--ink)}
+.xbtn:hover{background:var(--line)}
+.care{margin:4px 0 0;font-size:14px;font-weight:700;color:#ff983a}
+.row .del{margin-right:auto;background:transparent;color:#ff725b;padding:0 8px}
+.row .del:hover{background:var(--soft)}
+.filebtn{display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;position:relative}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid #ffcd1f;outline-offset:2px}
+#pdlg{width:min(820px,calc(100vw - 24px));background:var(--bg)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.flip{perspective:1600px;cursor:pointer}
+.flip .inner{display:grid;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:8px;box-shadow:0 .25rem 1rem 0 rgb(0 0 0 / .12);min-height:min(52vh,400px);padding:28px;display:grid;gap:14px;justify-items:center;align-content:center;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face h3{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:600}
+.face p{margin:0;max-width:48ch;font-size:18px}
+.face .th{width:min(200px,40vw);height:min(200px,40vw)}
+.face .th svg{width:50%;height:50%}
+.face .th:has(img){width:min(320px,70vw);height:auto;max-height:45vh;background:none}
+.face .th img{object-fit:contain;max-height:45vh;height:auto}
+.hint{font-size:14px;color:var(--mut)}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px}
+.nav button{width:56px;height:56px;padding:0;border-radius:50%;font-size:24px;line-height:1}
+.nav b{min-width:70px;text-align:center}
+.small{font-size:14px;color:var(--mut);margin:0}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#2e3856;color:#fff;border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:60;max-width:calc(100vw - 24px);box-shadow:0 10px 30px rgb(0 0 0 / .25)}
+#toast[hidden]{display:none}
+#toast button{background:#fff;color:#2e3856;min-height:40px}
+@media(max-width:560px){.logo b{display:none}#q{width:auto;flex:1}}
+@media(prefers-reduced-motion:reduce){.cnt .inc.pop b{animation:none}.card.back,.card.front.was{animation:none}.bar i,.flip .inner,.card{transition:none}.ghost{transform:none}}
 </style>
 </head>
 <body>
-
-<style>
-#fabgrp{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center}
-#fab{min-height:56px;min-width:56px;border-radius:28px;background:var(--on);color:var(--onink);border:0;font-weight:700;box-shadow:0 2px 10px #0004;margin:0 8px}
-#fabgrp .fs{min-height:46px;min-width:46px;border-radius:23px;padding:0;font-size:22px;font-weight:700;background:var(--btn);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center;line-height:1}
-#fabgrp .fs small{font-size:11px;font-weight:600;margin-left:1px}
-#view.pagefit{padding-bottom:14px}
-@media(max-width:600px){#bar button,#bar select{font-size:15px;padding:0 9px}#bar .sq{padding:0}}
-#bar{background:var(--bar);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#bar .grp{display:flex;gap:4px;align-items:center}
-#pick{flex:1 1 220px;max-width:460px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0;background:var(--btn)}
-.seg button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}
-#info{padding:6px 14px 0;color:var(--mute);font-size:14px;min-height:22px}
-#info b{color:var(--ink)}
-#info .tags{font-size:13px}#info a{color:inherit}
-#tagedit,#songedit{margin:4px 0 0 4px;min-height:32px;font-size:13px;padding:0 10px}
-#info .warn{color:var(--accent)}
-#info details{margin-top:2px}#info summary{cursor:pointer;color:var(--accent)}#info ul{margin:4px 0 6px;padding-left:20px}
-.sq{width:44px;padding:0}
-#fav{font-size:20px;line-height:1}#fav[aria-pressed=true]{color:#b8860b}
-#trv{min-width:4.2em;padding:0 6px;font-size:14px;font-variant-numeric:tabular-nums}
-#trv.on{background:var(--on);color:var(--onink);font-weight:700}
-.mini{min-height:32px;padding:0 10px;border-radius:16px;font-size:13px;margin-left:4px;vertical-align:baseline}
-#speedv{min-width:3ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
-</style>
-<div id="bar">
-  <div class="grp" style="flex:1 1 300px">
-    <button id="prev" class="sq" aria-label="Vorheriges Lied">‹</button>
-    <button id="pick" aria-haspopup="dialog">Lieder werden geladen …</button>
-    <button id="next" class="sq" aria-label="Nächstes Lied">›</button>
-    <button id="fav" class="sq" aria-pressed="false" aria-label="Zu Favoriten hinzufügen">☆</button>
-    <button id="lists" aria-haspopup="dialog">Listen</button>
-  </div>
-  <div class="seg" role="group" aria-label="Variante">
-    <button id="v2" aria-pressed="true">Original</button>
-    <button id="v1" aria-pressed="false">Fließend</button>
-  </div>
-  <div class="seg" id="fitgrp" role="group" aria-label="Einpassen">
-    <button id="fitw" aria-pressed="true">Breite</button>
-    <button id="fitp" aria-pressed="false">Ganzes Lied</button>
-  </div>
-  <div class="grp" role="group" aria-label="Transponieren">
-    <button id="trdn" class="sq" aria-label="Einen Halbton tiefer">♭</button>
-    <button id="trv" aria-label="Transponierung zurücksetzen">Ton 0</button>
-    <button id="trup" class="sq" aria-label="Einen Halbton höher">♯</button>
-  </div>
-  <div class="grp" id="sizegrp" hidden>
-    <button id="smaller" class="sq" aria-label="Schrift kleiner">A−</button>
-    <button id="bigger" class="sq" aria-label="Schrift größer">A+</button>
-  </div>
-  <div class="grp">
-    <button id="play" aria-label="Auto-Scroll starten">▶ Scroll</button>
-    <button id="slower" class="sq" aria-label="Langsamer">−</button>
-    <span id="speedv">3</span>
-    <button id="faster" class="sq" aria-label="Schneller">+</button>
-  </div>
-</div>
-<div id="info"></div>
-
-<style>
-#view{padding:10px 14px 60vh}
-/* Variante 2: Original */
-.orig{font-family:"Courier New","Courier Prime",Courier,monospace;display:inline-block;white-space:pre;line-height:1.15}
-.orig .ol{min-height:1.15em}
-.orig .chord{color:var(--chord)}
-.b{font-weight:700}.i{font-style:italic}.u{text-decoration:underline;text-underline-offset:.15em}
-.hl{background:#fff15a;color:#151515}
-/* Variante 1: Fließend */
-.flow{line-height:1.25;font-family:"Courier New","Courier Prime",Courier,monospace}
-.flow .fl{white-space:pre-wrap;margin:0}
-.flow .title{font-size:1.25em;font-weight:700;margin-bottom:.3em}
-.flow .label{margin-top:.2em}
-.flow .gap{height:.7em}
-.flow .pair{margin:.1em 0 .15em}
-.g{display:inline-flex;align-items:flex-start;vertical-align:top}
-.p{display:inline-flex;flex-direction:column;position:relative}
-.p.hasbg{margin-bottom:1em}
-.c{display:block;min-height:1.25em;white-space:pre;color:var(--chord);font-weight:700;position:relative}
-.c .h{position:absolute;right:100%;padding-right:0}
-.x{white-space:pre}
-.bgx{position:absolute;top:100%;left:0;white-space:nowrap;font-style:italic;font-size:.75em;color:var(--mute)}
-.flow .bgline{font-style:italic;font-size:.75em;color:var(--mute)}
-.flow .chordonly{color:var(--chord);font-weight:700}
-.tabblock{font-family:"Courier New","Courier Prime",monospace;white-space:pre;margin:.2em 0;overflow:hidden;line-height:1.2}
-</style>
-<main id="view" aria-live="polite"><p style="color:var(--mute)">Lieder werden geladen …</p></main>
-
-<style>
-#picker{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
-#picker header{background:var(--bar);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-#picker .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#q{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink)}
-#q:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-#cnt{color:var(--mute);font-size:14px}
-#fbox{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto}
-.yr{width:6.5em;font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink)}
-.yr:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-#fbox .fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#fbox .fl{font-size:13px;color:var(--mute);width:100%;margin-top:2px}
-.chip{min-height:36px;padding:0 12px;border-radius:18px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
-#ftog[aria-expanded=true],#ftog.act{background:var(--on);color:var(--onink);font-weight:700}
-#list{flex:1;overflow-y:auto;padding:4px 0 40px;margin:0;list-style:none}
-#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 14px;min-height:52px}
-#list button[aria-current=true]{background:var(--bar)}
-#list .t{font-weight:700}
-#list .m{display:block;font-size:13px;color:var(--mute)}
-#list .m .warn{color:var(--accent)}
-#list li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
-#list li>button[data-k]{flex:1;border-bottom:0}
-#list .ord{display:flex;align-items:center;gap:2px;padding-right:8px}
-#list .ord button{min-height:40px;width:40px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--btn)}
-#trdn,#trup{font-size:20px}
-#list .empty{padding:18px 14px;color:var(--mute)}
-#lrow .chip{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lrow input{font:inherit;font-size:16px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);width:12em}
-#ldlg,#bkdlg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:12;background:#0005;display:flex;align-items:flex-end;justify-content:center}
-#ldlg .sheet,#bkdlg .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow-y:auto}
-#ldlg .row,#bkdlg .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#ldlg .fg,#bkdlg .fg{display:flex;flex-wrap:wrap;gap:6px}
-#ldlg input,#ldlg textarea{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);flex:1 1 180px}
-#ldlg textarea{padding:8px 12px;min-height:80px;width:100%;font-size:13px;font-family:ui-monospace,monospace}
-#ldlg .hint,#bkdlg .hint{font-size:13px;color:var(--mute);margin:0}
-#ldlg summary,#bkdlg summary{cursor:pointer;color:var(--mute);font-size:14px}
-#bk.due{border-color:var(--accent);color:var(--accent);font-weight:700}
-#bkdlg .big{font-size:17px;font-weight:700}
-#bkdlg progress{width:100%;height:10px}
-#bkgo{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
-#list .hit{font-size:13px;color:var(--mute);display:block;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style>
-<div id="picker" role="dialog" aria-modal="true" aria-label="Lied auswählen" hidden>
-  <header>
-    <div class="row">
-      <input id="q" type="search" placeholder="Titel, Interpret oder Textzeile …" autocomplete="off" aria-label="Suche">
-      <button id="close" class="sq" aria-label="Schließen">✕</button>
+<div class="top band"><div class="wrap"><div class="logo"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><rect x="13" y="20" width="22" height="22" rx="10"/><rect x="13" y="7" width="5.5" height="20" rx="2.75"/><rect x="19.5" y="4" width="5.5" height="22" rx="2.75"/><rect x="26" y="5" width="5.5" height="21" rx="2.75"/><rect x="32" y="10" width="5" height="17" rx="2.5"/><rect x="5" y="22" width="5.5" height="15" rx="2.75" transform="rotate(-40 8 29)"/></g></svg></span><b>Babyzeichen</b></div><input id="q" type="search" placeholder="Karte suchen" aria-label="Karte suchen"><button id="statsbtn" type="button" class="ghostbtn statsbtn">Stats</button></div></div>
+<section class="band stats" id="stats" hidden>
+  <div class="wrap">
+    <button id="back" type="button" class="ghostbtn">← Zurück zum Board</button>
+    <h1>Statistik</h1>
+    <p class="sum">Wer aus der Familie zeigt Conrad die meisten Gebärden?</p>
+    <div class="sgrid" id="st-care"></div>
+    <div class="sgrid">
+      <div class="scard"><h2>Verschiedene Zeichen</h2><p class="small">Anzahl der Karten, bei denen die Person mindestens einmal gezählt hat</p><table class="rank" id="st-distinct"></table></div>
+      <div class="scard"><h2>Alle Zähler zusammen</h2><p class="small">Summe aller Zählerstände über alle Karten</p><table class="rank" id="st-total"></table></div>
     </div>
-    <div class="row" id="lrow" role="group" aria-label="Liste"></div>
-    <div class="row">
-      <button id="ftog" aria-expanded="false">Filter</button>
-      <button id="rand">Zufall</button>
-      <button id="bk">Backup</button>
-      <button id="freset" hidden>Zurücksetzen</button>
-      <span id="cnt"></span>
+  </div>
+</section>
+<header class="hero band">
+  <div class="wrap">
+    <h1>Conrads Gebärden</h1>
+    <p class="sum" id="sum">Lernstand wird geladen …</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="tlw"><p class="tlh">Erste Gebärden im Zeitverlauf</p><div id="tl"></div></div>
+    <div class="tools">
+      <button id="practice" type="button">Karteikarten üben</button>
+      <button id="care" class="ghostbtn" type="button">Karteikarten-Beschreibungen pflegen</button>
+      <button id="add" class="ghostbtn" type="button">Neue Karte</button>
     </div>
-    <div id="fbox" hidden>
-      <div id="fchips"></div>
-      <div class="fl">Erscheinungsjahr genau (von – bis)</div>
-      <div class="fg">
-        <input id="y1" class="yr" type="number" inputmode="numeric" min="1900" max="2030" placeholder="von" aria-label="Jahr von">
-        <span>–</span>
-        <input id="y2" class="yr" type="number" inputmode="numeric" min="1900" max="2030" placeholder="bis" aria-label="Jahr bis">
-        <span class="fl" style="width:auto;margin:0 0 0 8px">Sortieren:</span>
-        <div class="seg" role="group" aria-label="Sortierung">
-          <button data-sort="t" aria-pressed="true">Titel</button>
-          <button data-sort="y" aria-pressed="false">Jahr</button>
-        </div>
+  </div>
+</header>
+<main class="band" id="mainview">
+  <div class="wrap">
+    <p id="status">Verbinde mit der Datenbank …</p>
+    <p class="hintline">Antippen dreht eine Karte um, Doppelklick bearbeitet sie. Zum Verschieben am Handy kurz gedrückt halten und ziehen.</p>
+    <div id="board"></div>
+    <div class="starter" id="starter" hidden>
+      <h2>Noch keine Karten</h2>
+      <p>Legt eure erste Gebärde mit „Neue Karte“ an, oder holt euch ein Startset mit zwölf häufigen Babyzeichen in den Backlog. Die Beschreibungen füllt ihr dann selbst aus.</p>
+      <div><button id="seed" type="button">Startset hinzufügen</button></div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <div class="dtop"><div><h2 id="dlgT">Neue Karte</h2><p class="care" id="f-care" hidden></p></div><button type="button" id="f-x" class="xbtn" aria-label="Schließen">×</button></div>
+    <label>Gebärde<input id="f-title" type="text" required maxlength="80" placeholder="z. B. Milch"></label>
+    <div><b>Beschreibung</b><div class="hands" id="f-hand" role="group" aria-label="Kategorie"><button type="button" data-h="ein" aria-pressed="false">Einhändig</button><button type="button" data-h="beid" aria-pressed="false">Beidhändig</button></div></div>
+    <label><span class="sr">Freitext</span><textarea id="f-desc" maxlength="2000" placeholder="Wie wird die Gebärde ausgeführt?"></textarea></label>
+    <div><b>Wie oft gezeigt</b><div class="cnts" id="f-cnts"></div></div>
+    <div><b>Phase</b><div class="segs" id="f-phase" style="margin-top:6px"></div></div>
+    <div>
+      <b>Bild (optional)</b>
+      <div class="img" style="margin-top:6px">
+        <div class="th" id="f-prev"></div>
+        <label class="filebtn">Bild wählen<input id="f-img" type="file" accept="image/*"></label>
+        <button type="button" id="f-draw" class="ghostbtn" hidden>Auf Foto malen</button>
+        <button type="button" id="f-noimg" class="ghostbtn">Bild entfernen</button>
       </div>
     </div>
-  </header>
-  <ul id="list"></ul>
-</div>
-<div id="ldlg" role="dialog" aria-modal="true" aria-labelledby="ldtitle" hidden>
-  <div class="sheet">
-    <div class="row"><b id="ldtitle" style="flex:1">Listen</b><button id="ldclose" class="sq" aria-label="Schließen">✕</button></div>
-    <p class="hint">Tippe eine Liste an, um das Lied hinzuzufügen oder zu entfernen.</p>
-    <div id="ldchips" class="fg"></div>
-    <div class="row"><input id="lnew" type="text" placeholder="Neue Liste, z. B. Lagerfeuer" aria-label="Name der neuen Liste" maxlength="40"><button id="ladd">Anlegen</button></div>
-    <details>
-      <summary>Listen auf ein anderes Gerät übertragen</summary>
-      <p class="hint">Die Listen sind auf diesem Gerät gespeichert. Erzeuge hier einen Code, kopiere ihn und füge ihn auf dem anderen Gerät ein. Vorhandene Listen werden dort ergänzt, nicht gelöscht.</p>
-      <textarea id="lcode" aria-label="Listen-Code"></textarea>
-      <div class="row"><button id="lexp">Code erzeugen</button><button id="limp">Code übernehmen</button><span id="lmsg" class="hint"></span></div>
-    </details>
-  </div>
-</div>
-<div id="bkdlg" role="dialog" aria-modal="true" aria-labelledby="bktitle" hidden>
-  <div class="sheet">
-    <div class="row"><b id="bktitle" style="flex:1">Backup</b><button id="bkclose" class="sq" aria-label="Schließen">✕</button></div>
-    <p id="bkstat" class="big"></p>
-    <p class="hint">Lädt ein Zip mit allen Liedern als Word-Dateien (Courier New, fette Akkorde, wie deine Vorlagen) und einer Datei <i>songbook-daten.json</i> mit Stimmung, Anlass, Jahr, Listen, Favoriten und Transponierungen. Leg das Zip in deine Dropbox oder aufs NAS.</p>
-    <div class="row"><button id="bkgo">Backup herunterladen</button><span id="bkmsg" class="hint"></span></div>
-    <progress id="bkprog" max="1" value="0" hidden></progress>
-    <p class="hint">Der Stand „letztes Backup“ wird auf diesem Gerät gespeichert.</p>
-  </div>
-</div>
-<div id="fabgrp" role="group" aria-label="Auto-Scroll">
-  <button id="fslow" class="fs" aria-label="Langsamer scrollen">−</button>
-  <button id="fab" aria-label="Auto-Scroll starten oder anhalten">▶</button>
-  <button id="ffast" class="fs" aria-label="Schneller scrollen">+</button>
-</div>
+    <label class="first" id="f-firstbox" hidden>Zeichen zuerst gezeigt am<input id="f-first" type="date"></label>
+    <div class="row">
+      <button type="button" id="f-del" class="del">Löschen</button>
+      <button type="button" id="f-cancel" class="ghostbtn">Abbrechen</button>
+      <button type="submit" id="f-save">Speichern</button>
+    </div>
+  </form>
+</dialog>
 
-<script>if(!Element.prototype.replaceChildren||!window.ResizeObserver||!String.prototype.matchAll||!Object.fromEntries||!Blob.prototype.arrayBuffer||!window.globalThis)document.write('<script src="legacy.js"><\/script>');</script>
-<script src="supabase.js"></script>
-<script src="qrcode.js"></script>
-<script src="cloud.js"></script>
-<script src="editor.js"></script>
+<dialog id="pdlg">
+  <div class="pr">
+    <div class="ptop"><h2>Karteikarten</h2><button type="button" id="p-close" class="ghostbtn">Schließen</button></div>
+    <div class="flip" id="flip" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div>
+    <div class="nav"><button type="button" id="p-prev" class="ghostbtn" aria-label="Vorherige Karte">‹</button><b id="pinfo"></b><button type="button" id="p-next" class="ghostbtn" aria-label="Nächste Karte">›</button></div>
+  </div>
+</dialog>
+
+<dialog id="ddlg" class="drawdlg" aria-label="Auf Foto malen">
+  <div class="dwrap">
+    <div class="dbar">
+      <div class="swatches" id="d-cols"></div>
+      <button type="button" id="d-undo" class="dbtn">↶ Zurück</button>
+      <span class="dsp"></span>
+      <button type="button" id="d-cancel" class="dbtn">Abbrechen</button>
+      <button type="button" id="d-done">Übernehmen</button>
+    </div>
+    <div class="dstage" id="d-stage"><canvas id="dcv"></canvas></div>
+  </div>
+</dialog>
+<div id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="tundo">Rückgängig</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.88.0"></script>
 <script>
-var __defProp = Object.defineProperty;
-var __defProps = Object.defineProperties;
-var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
-var __getOwnPropSymbols = Object.getOwnPropertySymbols;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __propIsEnum = Object.prototype.propertyIsEnumerable;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __spreadValues = (a, b) => {
-  for (var prop in b || (b = {}))
-    if (__hasOwnProp.call(b, prop))
-      __defNormalProp(a, prop, b[prop]);
-  if (__getOwnPropSymbols)
-    for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop))
-        __defNormalProp(a, prop, b[prop]);
-    }
-  return a;
-};
-var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 {
-  let runHTML2 = function(t, f, base) {
-    let st = f.sz ? ` style="font-size:${(f.sz / base).toFixed(3)}em"` : "";
-    let h = `<span class="${cls(f)}"${st}>${esc(t)}</span>`;
-    return f.sup ? `<sup>${h}</sup>` : h;
-  }, charsHTML2 = function(a, base) {
-    let out = "", buf = "", cur = null;
-    for (const [c, f] of a) {
-      if (f !== cur && buf) {
-        out += runHTML2(buf, cur, base);
-        buf = "";
-      }
-      cur = f;
-      buf += c;
-    }
-    if (buf) out += runHTML2(buf, cur, base);
-    return out;
-  }, renderOrig2 = function(s) {
-    return '<div class="orig" id="orig">' + s.lines.map((L) => `<div class="ol ${L.t}">${L.t === "empty" ? " " : runsHTML(L.r, s.base)}</div>`).join("") + "</div>";
-  }, fitOrig2 = function() {
-    const o = $("orig");
-    if (!o) return;
-    o.style.fontSize = "10px";
-    const w = o.scrollWidth, h = o.scrollHeight;
-    const view = $("view"), cs = getComputedStyle(view);
-    const availW = view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
-    const availH = innerHeight - $("bar").offsetHeight - $("info").offsetHeight - 24;
-    let fs = 10 * availW / w;
-    if (S.fit === "p") fs = Math.min(fs, 10 * availH / h);
-    o.style.fontSize = Math.min(fs, 44).toFixed(2) + "px";
-  }, pairHTML2 = function(s, chordL, lyricL, bgLs) {
-    const base = s.base;
-    const lyr = chars(lyricL.r);
-    const lyrSz = (lyricL.r.find((x) => x[0].trim()) || [0, {}])[1].sz || base;
-    const anchors = /* @__PURE__ */ new Map();
-    const get = (col) => anchors.get(col) || (anchors.set(col, {}), anchors.get(col));
-    const cch = chars(chordL.r);
-    for (const m of lineText(chordL).matchAll(/\S+/g)) {
-      const tok = m[0];
-      let h = 0;
-      const hl = cch.slice(m.index, m.index + tok.length).some((c) => c[1] && c[1].hl);
-      while (h < tok.length - 1 && "(-|–".includes(tok[h])) h++;
-      if (!/[A-Ha-h]/.test(tok)) h = 0;
-      const a = get(m.index + h);
-      a.chord = tok;
-      a.hang = h;
-      a.hl = hl;
-    }
-    for (const B of bgLs) {
-      const bsz = (B.r.find((x) => x[0].trim()) || [0, {}])[1].sz || base;
-      for (const m of lineText(B).matchAll(/\S+(?: \S+)*/g)) {
-        const col = Math.round(m.index * bsz / lyrSz);
-        get(col).bg = m[0];
-      }
-    }
-    const cols = [...anchors.keys()].sort((a, b) => a - b);
-    const pad = lyr.length ? lyr[lyr.length - 1][1] : {};
-    while (lyr.length <= cols[cols.length - 1]) lyr.push([" ", pad]);
-    const items = [];
-    if (cols[0] > 0) items.push({ text: lyr.slice(0, cols[0]) });
-    cols.forEach((c, k) => {
-      var _a;
-      return items.push(__spreadProps(__spreadValues({}, anchors.get(c)), { text: lyr.slice(c, (_a = cols[k + 1]) != null ? _a : lyr.length) }));
-    });
-    const pieces = [];
-    for (const it of items) {
-      let start3 = 0;
-      const t = it.text;
-      for (let j = 1; j <= t.length; j++) {
-        if (j === t.length || /\s/.test(t[j - 1][0]) && !/\s/.test(t[j][0])) {
-          pieces.push(__spreadProps(__spreadValues({}, start3 === 0 ? it : {}), { text: t.slice(start3, j) }));
-          start3 = j;
-        }
-      }
-      if (!t.length) pieces.push(__spreadProps(__spreadValues({}, it), { text: [] }));
-    }
-    let html = "", grp = "";
-    const flush = () => {
-      if (grp) html += `<span class="g">${grp}</span><wbr>`;
-      grp = "";
-    };
-    pieces.forEach((p, k) => {
-      const prev = pieces[k - 1];
-      if (prev && prev.text.length && /\s/.test(prev.text[prev.text.length - 1][0])) flush();
-      let ch = "";
-      if (p.chord) ch = p.hang ? `<span class="h">${esc(p.chord.slice(0, p.hang))}</span>${esc(p.chord.slice(p.hang))}` : esc(p.chord);
-      if (p.chord && p.hl) ch = `<span class="hl">${ch}</span>`;
-      grp += `<span class="p${p.bg ? " hasbg" : ""}"><span class="c">${ch}</span><span class="x">${charsHTML2(p.text, base) || ""}</span>${p.bg ? `<span class="bgx">${esc(p.bg)}</span>` : ""}</span>`;
-    });
-    flush();
-    return `<div class="pair">${html}</div>`;
-  }, renderFlow2 = function(s) {
-    const L = s.lines;
-    let out = "", i = 0, lastEmpty = true;
-    while (i < L.length) {
-      const l = L[i];
-      if (l.t === "empty") {
-        if (!lastEmpty) out += '<div class="gap"></div>';
-        lastEmpty = true;
-        i++;
-        continue;
-      }
-      lastEmpty = false;
-      if (l.t === "chord" && L[i + 1] && L[i + 1].t === "lyric") {
-        const bgs = [];
-        let j = i + 2;
-        while (L[j] && L[j].t === "bg") bgs.push(L[j++]);
-        out += pairHTML2(s, l, L[i + 1], bgs);
-        i = j;
-        continue;
-      }
-      if (l.t === "tab") {
-        let blk = "";
-        while (L[i] && (L[i].t === "tab" || L[i].t === "tabtext")) blk += runsHTML(L[i++].r, s.base) + "\n";
-        out += `<div class="tabblock">${blk}</div>`;
-        continue;
-      }
-      const k = { chord: "chordonly", bg: "bgline" }[l.t] || l.t;
-      const html = runsHTML(l.r, s.base).replace(/>([^<]*)</g, (m, t) => ">" + t.replace(/\S*-\S*/g, (w) => `<span style="white-space:nowrap">${w}</span>`) + "<");
-      out += `<div class="fl ${k}">${html}</div>`;
-      i++;
-    }
-    return `<div class="flow" style="font-size:${S.size}px">${out}</div>`;
-  }, fitTabs2 = function() {
-    document.querySelectorAll(".tabblock").forEach((t) => {
-      t.style.fontSize = "";
-      if (t.scrollWidth > t.clientWidth) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * t.clientWidth / t.scrollWidth * 0.98 + "px";
-    });
-  }, shiftNote2 = function(n, k) {
-    const lo = n[0] !== n[0].toUpperCase(), i = NIDX[n[0].toUpperCase() + (n[1] === "#" ? "#" : "")];
-    if (i === void 0) return n;
-    const r = NOTES[((i + k) % 12 + 12) % 12];
-    return lo ? r.toLowerCase() : r;
-  }, trLine2 = function(L, k) {
-    if (L.t !== "chord" && L.t !== "label") return L;
-    const a = chars(L.r);
-    if (!a.length) return L;
-    const t = a.map((x) => x[0]).join(""), out = [];
-    let ch = false;
-    const fill = (n) => {
-      while (out.length < n) out.push([" ", (a[out.length] || a[a.length - 1])[1]]);
-    };
-    for (const m of t.matchAll(/\S+/g)) {
-      const f = a[m.index][1];
-      const nt = L.t === "chord" || f.b && !f.u ? trToken(m[0], k) : m[0];
-      if (nt !== m[0]) ch = true;
-      fill(Math.max(m.index, out.length + (out.length ? 1 : 0)));
-      for (const c of nt) out.push([c, f]);
-    }
-    if (!ch) return L;
-    fill(t.length);
-    const r = [];
-    for (const [c, f] of out) {
-      if (r.length && r[r.length - 1][1] === f) r[r.length - 1][0] += c;
-      else r.push([c, f]);
-    }
-    return __spreadProps(__spreadValues({}, L), { r });
-  }, stripCapo2 = function(L) {
-    if (L.t === "empty" || L.t === "title") return L;
-    const a = chars(L.r), t = a.map((x) => x[0]).join("");
-    const re = /\([^()]*\bcapon?\b[^()]*\)|^\s*[^()]*\bcapon?\b.*$/gi;
-    if (!re.test(t)) return L;
-    const drop = /* @__PURE__ */ new Set();
-    re.lastIndex = 0;
-    for (const m of t.matchAll(re)) for (let i = m.index; i < m.index + m[0].length; i++) drop.add(i);
-    const rest = a.filter((x, i) => !drop.has(i));
-    if (!rest.map((x) => x[0]).join("").trim()) return null;
-    const r = [];
-    for (const [c, f] of rest) {
-      if (r.length && r[r.length - 1][1] === f) r[r.length - 1][0] += c;
-      else r.push([c, f]);
-    }
-    return __spreadProps(__spreadValues({}, L), { r });
-  }, setTr2 = function(s, o) {
-    var _a, _b;
-    o.n = (o.n % 12 + 18) % 12 - 6 || 0;
-    if (o.n === -6) o.n = 6;
-    if (!o.n && !o.nc) delete S.tr[s.id];
-    else S.tr[s.id] = o;
-    (_b = (_a = HK()).tr) == null ? void 0 : _b.call(_a, S.tr);
-  }, parseChord2 = function(tok) {
-    tok = tok.split("/")[0].replace(/^[()~|*]+|[()~|*]+$/g, "");
-    const m = /^([A-Ha-h])(#?)(.*)$/.exec(tok);
-    if (!m) return null;
-    const root = m[1].toUpperCase() + m[2];
-    if (!(root in NIDX)) return null;
-    let minor = m[1] !== m[1].toUpperCase(), suf = m[3];
-    if (suf.startsWith("m") && !suf.startsWith("maj")) {
-      minor = true;
-      suf = suf.slice(1);
-    }
-    return [NIDX[root], minor, suf];
-  }, diffOf2 = function(lines) {
-    const chs = [];
-    for (const L of lines) {
-      let t = "";
-      if (L.t === "chord") t = lineText(L);
-      else if (L.t === "label") t = L.r.filter(([x, f]) => f.b && !f.u).map((x) => x[0]).join("");
-      for (const tok of t.split(/[\s|]+/)) {
-        if (/^\d+x$/.test(tok)) continue;
-        for (const part of tok.split(/[-\u2013]+/)) if (part && !part.startsWith("(")) {
-          const c = parseChord2(part);
-          if (c) chs.push([...c, part.replace(/^[()~|*]+|[()~|*]+$/g, "")]);
-        }
-      }
-    }
-    if (!chs.length) return { diff: 0, barre: [], special: [] };
-    const OPEN = /* @__PURE__ */ new Set(["0f", "2f", "4f", "7f", "9f", "2t", "4t", "9t"]), key = (r, mi) => r + (mi ? "t" : "f");
-    const barre = /* @__PURE__ */ new Set(), special = /* @__PURE__ */ new Set();
-    for (const [r, mi, suf, raw] of chs) {
-      if (raw.replace(/#/g, "").length > 2 && raw !== "Cadd9") special.add(raw);
-      if (OPEN.has(key(r, mi))) continue;
-      if (r === 11 && !mi && suf.startsWith("7")) continue;
-      if (r === 5 && !mi && suf.startsWith("M7")) continue;
-      barre.add(key(r, mi));
-    }
-    const diff = special.size >= 3 ? 3 : barre.size >= 2 || special.size === 2 ? 2 : 1;
-    const names = [...barre].map((b) => {
-      const r = NOTES[parseInt(b)];
-      return b.endsWith("t") ? r.toLowerCase() : r;
-    }).sort();
-    return { diff, barre: names, special: [...special].sort() };
-  }, toggleIn2 = function(n, id) {
-    const a = LISTS.items[n] || (LISTS.items[n] = []);
-    const i = a.indexOf(id);
-    i >= 0 ? a.splice(i, 1) : a.push(id);
-    saveL();
-  }, render2 = function() {
-    var _a, _b;
-    S.idx = (S.idx + SONGS.length) % SONGS.length;
-    const s0 = SONGS[S.idx], T = trOf(s0), k = shiftOf(s0);
-    (_b = (_a = HK()).song) == null ? void 0 : _b.call(_a, s0, T);
-    let lines0 = s0.lines;
-    if (T.nc) lines0 = lines0.map(stripCapo2).filter(Boolean).filter((L, i, A) => !(L.t === "empty" && i && A[i - 1].t === "empty"));
-    const s = k || T.nc ? __spreadProps(__spreadValues({}, s0), { lines: k ? lines0.map((L) => trLine2(L, k)) : lines0 }) : s0;
-    const dd = k ? diffOf2(s.lines) : { diff: s0.diff, barre: s0.barre, special: s0.special || [] };
-    if (s0.diffManual) dd.diff = s0.diffManual;
-    const fav = inList("Favoriten", s0.id);
-    $("fav").textContent = fav ? "★" : "☆";
-    $("fav").setAttribute("aria-pressed", fav);
-    $("fav").setAttribute("aria-label", fav ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen");
-    $("trv").textContent = "Ton " + (T.n > 0 ? "+" + T.n : T.n < 0 ? "−" + -T.n : "0");
-    $("trv").classList.toggle("on", !!T.n);
-    S.id = s.id;
-    $("pick").textContent = s.title;
-    $("v2").setAttribute("aria-pressed", S.variant === "orig");
-    $("v1").setAttribute("aria-pressed", S.variant === "flow");
-    $("fitw").setAttribute("aria-pressed", S.fit === "w");
-    $("fitp").setAttribute("aria-pressed", S.fit === "p");
-    $("fitgrp").hidden = S.variant !== "orig";
-    $("sizegrp").hidden = S.variant !== "flow";
-    $("speedv").textContent = S.speed;
-    const ids = S.list && LISTS.items[S.list], lp = ids ? ids.indexOf(s0.id) : -1;
-    const capoTxt = T.nc ? `<b>Ohne Capo</b> (Capo ${s0.capo} eingerechnet)` : `<b>${s0.capo ? "Capo " + s0.capo : "Ohne Capo"}</b>`;
-    const capoBtn = s0.capo ? `<button class="mini" id="nocapo">${T.nc ? "Mit Capo spielen" : "Ohne Capo spielen"}</button>` : "";
-    const tip = T.n > 0 && !T.nc && s0.capo + T.n <= 11 ? ` <span>(gleicher Klang: Originalgriffe mit Capo ${s0.capo + T.n})</span>` : "";
-    const bits = [
-      capoTxt + capoBtn,
-      s0.key ? `Tonart ${trKey(s0.key, k)}${!T.nc && s0.sounds ? ` (klingt ${trKey(s0.sounds, T.n)})` : ""}` : "",
-      T.n ? `<b>transponiert ${T.n > 0 ? "+" : "−"}${Math.abs(T.n)} Halbt${Math.abs(T.n) === 1 ? "on" : "öne"}</b>${tip}` : "",
-      `<b>${DIFF[dd.diff] || ""}</b>${dd.barre.length || dd.special.length ? ` (${[dd.barre.length ? "Barré: " + dd.barre.join(", ") : "", dd.special.length ? "Spezial: " + dd.special.join(", ") : ""].filter(Boolean).join(" · ")})` : ""}`,
-      lp >= 0 ? `Liste „${esc(S.list)}“ ${lp + 1} / ${ids.length}` : `${S.idx + 1} / ${SONGS.length}`
-    ].filter(Boolean);
-    const tags = [s.mood.map((m) => MOOD[m]).join(", "), s.occ.map((o) => OCC[o]).join(", "), GENRE[s.genre], yearTxt(s) ? "Erscheinungsjahr " + yearTxt(s) : "", LANG[s.lang], s.x ? "nicht jugendfrei" : ""].filter(Boolean);
-    let ih = bits.join(" · ") + `<div class="tags">${tags.join(" · ")}${s.src ? ` · <a href="${esc(s.src)}" target="_blank" rel="noopener">Quelle</a>` : ""}${s.unsure ? ' · <span class="warn">Einordnung unsicher</span>' : ""}${HK().editTags ? ' <button id="tagedit" class="chip">Kategorien ändern</button>' : ""}${HK().editSong ? ' <button id="songedit" class="chip">Lied bearbeiten</button>' : ""}</div>`;
-    if (s.issues.length) ih += `<details><summary>${s.issues.length} Hinweis${s.issues.length > 1 ? "e" : ""} zur Word-Datei</summary><ul>${s.issues.map((i) => `<li>${esc(i.m)}</li>`).join("")}</ul></details>`;
-    $("info").innerHTML = ih;
-    if ($("tagedit")) $("tagedit").onclick = () => HK().editTags(s0);
-    if ($("songedit")) $("songedit").onclick = () => HK().editSong(s0);
-    if ($("nocapo")) $("nocapo").onclick = () => {
-      const o = __spreadValues({}, trOf(s0));
-      o.nc = !o.nc;
-      setTr2(s0, o);
-      render2();
-    };
-    $("view").classList.toggle("pagefit", S.variant === "orig" && S.fit === "p");
-    $("view").innerHTML = S.variant === "orig" ? renderOrig2(s) : renderFlow2(s);
-    if (S.variant === "orig") fitOrig2();
-    else fitTabs2();
-    save();
-  }, drawFilters2 = function() {
-    $("fchips").innerHTML = GROUPS.map((g) => `${g.t ? `<div class="fl">${g.t}</div>` : ""}<div class="fg">${Object.entries(g.o).map(([v, l]) => {
-      const on = g.flag ? F[g.k] : g.multi ? F[g.k].has(v) : F[g.k] === v;
-      return `<button class="chip" data-g="${g.k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
-    }).join("")}</div>`).join("");
-    const n = GROUPS.reduce((a, g) => a + (g.flag ? +F[g.k] : g.multi ? F[g.k].size : +(F[g.k] !== "")), 0) + (F.y1 || F.y2 ? 1 : 0);
-    $("ftog").textContent = n ? `Filter (${n})` : "Filter";
-    $("ftog").classList.toggle("act", n > 0);
-    $("freset").hidden = !n;
-  }, filtered2 = function() {
-    const q = N($("q").value);
-    const any = (set, arr) => !set.size || arr.some((v) => set.has(v));
-    const ok = (s) => (!F.lang || (F.lang === "x" ? !["de", "en"].includes(s.lang) : s.lang === F.lang)) && (F.capo === "" || F.capo === "1" === !!s.capo) && (!F.iss || s.issues.length) && (!F.diff || String(s.diff) === F.diff) && (!F.fam || !s.x) && any(F.mood, s.mood) && any(F.occ, s.occ) && any(F.genre, [s.genre]) && any(F.dec, [decOf(s.year)]) && (!F.y1 || s.year && s.year >= F.y1) && (!F.y2 || s.year && s.year <= F.y2);
-    const base = S.list && LISTS.items[S.list] ? LISTS.items[S.list].filter((id) => id in IX).map((id) => [SONGS[IX[id]], IX[id]]) : SONGS.map((s, k) => [s, k]);
-    const pool = base.filter(([s]) => ok(s));
-    if (F.sort === "y") pool.sort((a, b) => (a[0].year || 9999) - (b[0].year || 9999) || a[1] - b[1]);
-    if (!q) return pool.map(([s, k]) => ({ k }));
-    const words = q.split(" ");
-    const inT = pool.filter(([s]) => words.every((w) => s._t.includes(w))).map(([s, k]) => ({ k }));
-    const inL = q.length < 3 ? [] : pool.filter(([s]) => !words.every((w) => s._t.includes(w)) && s._l.includes(q)).map(([s, k]) => {
-      const line = s._lines.find((l) => N(l).includes(q)) || "";
-      return { k, hit: line.trim() };
-    });
-    return inT.concat(inL);
-  }, drawList2 = function() {
-    shown = filtered2();
-    $("cnt").textContent = `${shown.length} Lied${shown.length === 1 ? "" : "er"}`;
-    $("list").innerHTML = shown.map(({ k, hit }) => {
-      const s = SONGS[k];
-      const m = [DIFF[s.diff], s.capo ? "Capo " + s.capo : "", s.mood.map((x) => MOOD[x]).join(", "), GENRE[s.genre], yearTxt(s), s.issues.length ? `<span class="warn">${s.issues.length} Hinweis${s.issues.length > 1 ? "e" : ""}</span>` : ""].filter(Boolean).join(" · ");
-      const ord = S.list ? `<span class="ord"><button data-mv="-1" data-id="${esc(s.id)}" aria-label="Nach oben">↑</button><button data-mv="1" data-id="${esc(s.id)}" aria-label="Nach unten">↓</button><button data-rm="${esc(s.id)}" aria-label="Aus der Liste entfernen">✕</button></span>` : "";
-      return `<li><button data-k="${k}" aria-current="${k === S.idx}"><span class="t">${inList("Favoriten", s.id) ? "★ " : ""}${esc(s.title)}</span><span class="m">${m}</span>${hit ? `<span class="hit">„${esc(hit)}“</span>` : ""}</button>${ord}</li>`;
-    }).join("");
-    if (S.list && !(LISTS.items[S.list] || []).length) $("list").innerHTML = `<li class="empty">Diese Liste ist noch leer. Öffne ein Lied und tippe oben auf ${S.list === "Favoriten" ? "☆" : "„Listen“"}, um es hinzuzufügen.</li>`;
-  }, openPicker2 = function() {
-    stop2();
-    $("picker").hidden = false;
-    drawLRow2();
-    drawBk2();
-    document.body.style.overflow = "hidden";
-    drawList2();
-    $("q").focus();
-    const c = $("list").querySelector("[aria-current=true]");
-    c && c.scrollIntoView({ block: "center" });
-  }, closePicker2 = function() {
-    $("picker").hidden = true;
-    document.body.style.overflow = "";
-  }, drawLRow2 = function() {
-    const cur = S.list && LISTS.items[S.list] ? S.list : (S.list = "", "");
-    if (lrowMode === "ren") {
-      $("lrow").innerHTML = `<input id="lren" type="text" value="${esc(cur)}" maxlength="40" aria-label="Neuer Name"><button id="lrenok">OK</button><button id="lrenno">Abbrechen</button>`;
-      $("lren").focus();
-      $("lren").select();
-      return;
-    }
-    let h = `<button class="chip" data-l="" aria-pressed="${!cur}">Alle Lieder</button>` + LISTS.order.map((n) => `<button class="chip" data-l="${esc(n)}" aria-pressed="${n === cur}">${n === "Favoriten" ? "★ " : ""}${esc(n)} (${(LISTS.items[n] || []).length})</button>`).join("");
-    if (cur && cur !== "Favoriten") h += lrowMode === "del" ? `<button id="ldelok" class="chip" style="color:var(--accent);border-color:var(--accent)">„${esc(cur)}“ wirklich löschen?</button><button id="ldelno" class="chip">Nein</button>` : `<button id="lren1" class="chip">Umbenennen</button><button id="ldel1" class="chip">Löschen</button>`;
-    $("lrow").innerHTML = h;
-  }, renameList2 = function() {
-    const nn = $("lren").value.trim().slice(0, 40), old = S.list;
-    if (nn && nn !== old && !LISTS.items[nn]) {
-      LISTS.items[nn] = LISTS.items[old];
-      delete LISTS.items[old];
-      LISTS.order = LISTS.order.map((n) => n === old ? nn : n);
-      S.list = nn;
-      saveL();
-      save();
-    }
-    lrowMode = "";
-    drawLRow2();
-    render2();
-  }, drawLDlg2 = function() {
-    const s = SONGS[S.idx];
-    $("ldtitle").textContent = s.title;
-    $("ldchips").innerHTML = LISTS.order.map((n) => `<button class="chip" data-n="${esc(n)}" aria-pressed="${inList(n, s.id)}">${n === "Favoriten" ? "★ " : ""}${esc(n)}</button>`).join("");
-  }, addList2 = function() {
-    const n = $("lnew").value.trim().slice(0, 40);
-    if (!n) return;
-    if (!LISTS.items[n]) {
-      LISTS.items[n] = [];
-      LISTS.order.push(n);
-    }
-    if (!inList(n, SONGS[S.idx].id)) LISTS.items[n].push(SONGS[S.idx].id);
-    saveL();
-    $("lnew").value = "";
-    drawLDlg2();
-  }, tick2 = function(t) {
-    if (!playing) return;
-    const dt = last ? (t - last) / 1e3 : 0;
-    last = t;
-    acc += dt * S.speed * 8;
-    const px = Math.floor(acc);
-    if (px) {
-      acc -= px;
-      scrollBy(0, px);
-    }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return stop2();
-    requestAnimationFrame(tick2);
-  }, runXml2 = function(t, f, base) {
-    const sz = Math.round((f.sz || base) * 2);
-    const pr = FONT + (f.b ? "<w:b/>" : "") + (f.i ? "<w:i/>" : "") + (f.u ? '<w:u w:val="single"/>' : "") + (f.hl ? '<w:highlight w:val="yellow"/>' : "") + `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` + (f.sup ? '<w:vertAlign w:val="superscript"/>' : "");
-    return `<w:r><w:rPr>${pr}</w:rPr><w:t xml:space="preserve">${xesc(t)}</w:t></w:r>`;
-  }, docXml2 = function(s) {
-    const base = s.base || 12;
-    let maxW = 0, hgt = 0;
-    const ps = s.lines.map((L) => {
-      let w = 0, mx = L.r.length ? 0 : base;
-      for (const [t, f] of L.r) {
-        w += t.length * 0.6 * (f.sz || base);
-        mx = Math.max(mx, f.sz || base);
-      }
-      if (w <= 580) maxW = Math.max(maxW, w);
-      hgt += mx * 1.14 * Math.max(1, Math.ceil(w / 540));
-      if (!L.r.length) return `<w:p><w:pPr><w:rPr><w:sz w:val="${Math.round(base * 2)}"/></w:rPr></w:pPr></w:p>`;
-      return "<w:p>" + L.r.map(([t, f]) => runXml2(t, f, base)).join("") + "</w:p>";
-    }).join("");
-    const needW = Math.ceil(maxW * 20) + 40;
-    const right = Math.max(26, Math.min(1417, 11906 - 1417 - needW));
-    const left = 11906 - 1417 - right >= needW ? 1417 : Math.max(284, 11906 - right - needW);
-    const need = Math.ceil(hgt * 20 + base * 40);
-    const bottom = 16838 - 1417 - 567 >= need ? 567 : 0;
-    const top = 16838 - 1417 - bottom >= need ? 1417 : Math.max(284, 16838 - bottom - need);
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${ps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${top}" w:right="${right}" w:bottom="${bottom}" w:left="${left}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-  }, bkChanges2 = function() {
-    if (!BK || !BK.h) return null;
-    let n = 0;
-    const seen = /* @__PURE__ */ new Set();
-    for (const s of SONGS) {
-      seen.add(s.id);
-      if (BK.h[s.id] !== songHash(s)) n++;
-    }
-    for (const id in BK.h) if (!seen.has(id)) n++;
-    return { songs: n, lists: BK.l !== listHash() };
-  }, drawBk2 = function() {
-    if (!SONGS.length) return;
-    const c = bkChanges2(), due = !c || c.songs > 0 || c.lists;
-    const n = c ? c.songs + (c.lists ? 1 : 0) : 0;
-    $("bk").classList.toggle("due", due);
-    $("bk").textContent = !c ? "Backup ●" : n ? `Backup (${n})` : "Backup";
-    $("bk").setAttribute("aria-label", !c ? "Backup – noch keins gemacht" : n ? `Backup – ${n} Änderungen seit dem letzten Backup` : "Backup – alles gesichert");
-    let t;
-    if (!c) t = "Auf diesem Gerät wurde noch kein Backup gemacht.";
-    else {
-      const when = new Date(BK.at).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
-      const parts = [];
-      if (c.songs) parts.push(c.songs === 1 ? "1 Lied geändert" : `${c.songs} Lieder geändert`);
-      if (c.lists) parts.push("Listen oder Transponierungen geändert");
-      t = parts.length ? `${parts.join(", ")} seit dem letzten Backup am ${when}.` : `Alles gesichert – letztes Backup am ${when}.`;
-    }
-    $("bkstat").textContent = t;
-  }, start2 = function() {
-    playing = true;
-    last = 0;
-    acc = 0;
-    $("play").textContent = "❚❚ Pause";
-    $("fab").textContent = "❚❚";
-    wake();
-    requestAnimationFrame(tick2);
-  }, stop2 = function() {
-    playing = false;
-    $("play").textContent = "▶ Scroll";
-    $("fab").textContent = "▶";
-  }, setSpeed2 = function(d) {
-    S.speed = Math.min(15, Math.max(1, S.speed + d));
-    save();
-    $("speedv").textContent = S.speed;
-    for (const id of ["fslow", "ffast"]) $(id).title = `Tempo ${S.speed}`;
-    $("fslow").setAttribute("aria-label", `Langsamer scrollen (Tempo ${S.speed})`);
-    $("ffast").setAttribute("aria-label", `Schneller scrollen (Tempo ${S.speed})`);
-    $("fslow").disabled = S.speed <= 1;
-    $("ffast").disabled = S.speed >= 15;
-  }, prep2 = function(list) {
-    for (const s of list) {
-      s._t = N(s.title + " " + (s.mood || []).map((m) => MOOD[m]).join(" ") + " " + (s.occ || []).map((o) => OCC[o]).join(" ") + " " + (GENRE[s.genre] || ""));
-      s._lines = s.lines.filter((L) => L.t === "lyric").map(lineText);
-      s._l = N(s._lines.join(" "));
-    }
-    SONGS = list;
-    IX = {};
-    SONGS.forEach((s, i) => IX[s.id] = i);
-  };
-  var runHTML = runHTML2, charsHTML = charsHTML2, renderOrig = renderOrig2, fitOrig = fitOrig2, pairHTML = pairHTML2, renderFlow = renderFlow2, fitTabs = fitTabs2, shiftNote = shiftNote2, trLine = trLine2, stripCapo = stripCapo2, setTr = setTr2, parseChord = parseChord2, diffOf = diffOf2, toggleIn = toggleIn2, render = render2, drawFilters = drawFilters2, filtered = filtered2, drawList = drawList2, openPicker = openPicker2, closePicker = closePicker2, drawLRow = drawLRow2, renameList = renameList2, drawLDlg = drawLDlg2, addList = addList2, tick = tick2, runXml = runXml2, docXml = docXml2, bkChanges = bkChanges2, drawBk = drawBk2, start = start2, stop = stop2, setSpeed = setSpeed2, prep = prep2;
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  let SONGS = [];
-  const HK = () => window.SONGBOOK_HOOKS || {};
-  let S = { id: "", idx: 0, variant: "orig", fit: "w", size: 0, speed: 3, list: "", tr: {} };
-  try {
-    Object.assign(S, JSON.parse(localStorage.getItem("songbook-test") || "{}"));
-  } catch (e) {
+const SB_URL='https://igekglnobatljtohvtrs.supabase.co',SB_KEY='sb_publishable_N-8A_A8eG9OaMgggPQgCMg_ACEIINJg';
+const PH=[
+  {id:'aktiv',name:'Aktive Nutzung durch Conrad',c:'#18ae79'},
+  {id:'fokus',name:'Fokuswörter',c:'#7b61ff'},
+  {id:'training',name:'Trainingsphase',c:'#ff983a'},
+  {id:'backlog',name:'Backlog',c:'#98a1bd'}
+];
+const WHO=[['conrad','Conrad'],['lisa','Lisa'],['norbert','Norbert'],['patricia','Patricia'],['johann','Johan']];
+const SEED=['Milch','Mehr','Fertig','Essen','Trinken','Schlafen','Windel','Bitte','Danke','Mama','Papa','Ball'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hand='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="var(--c)"><rect x="13" y="20" width="22" height="22" rx="10"/><rect x="13" y="7" width="5.5" height="20" rx="2.75"/><rect x="19.5" y="4" width="5.5" height="22" rx="2.75"/><rect x="26" y="5" width="5.5" height="21" rx="2.75"/><rect x="32" y="10" width="5" height="17" rx="2.5"/><rect x="5" y="22" width="5.5" height="15" rx="2.75" transform="rotate(-40 8 29)"/></g></svg>';
+const board=$('#board'),status=$('#status');
+const open=new Set();let flipped=null,tap=null;
+let db=null,assets=null,cards=[],q='',undo=[],loaded=false,pending=false,drag=null;
+
+const phOf=id=>PH.find(p=>p.id===id)||PH[2];
+const byId=id=>cards.find(c=>c.id===id);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const imgUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const thumb=c=>imgUrl(c.img)?`<img src="${esc(imgUrl(c.img))}" alt="">`:hand;
+
+function sorted(ph){
+  return cards.filter(c=>c.phase===ph&&(!q||(c.title+' '+(c.desc||'')).toLowerCase().includes(q))).sort((a,b)=>a.pos-b.pos);
+}
+function shown(c){
+  const m=c.counts||{};
+  return (deDate(c.first)?`<p class="when">Zuerst gezeigt am ${deDate(c.first)}</p>`:'')+`<ul class="shown">${WHO.map(([k,n])=>`<li${k==='conrad'?' class="kid"':''}><span>Gezeigt durch ${n}</span><b>${Number(m[k])||0}</b></li>`).join('')}</ul>`;
+}
+function cardHtml(c){
+  const id=esc(c.id);
+  if(open.has(c.id))return `<article class="card back" data-id="${id}" tabindex="0" aria-label="${esc(c.title)}, Rückseite">${imgUrl(c.img)?`<div class="pic"><img src="${esc(imgUrl(c.img))}" alt=""></div>`:''}<h3>${esc(c.title)}</h3>${HAND[c.hand]?`<span class="chip">${HAND[c.hand]}</span>`:''}<p>${c.desc?esc(c.desc):'Noch keine Beschreibung.'}</p>${shown(c)}</article>`;
+  return `<article class="card front${flipped===c.id?' was':''}" data-id="${id}" tabindex="0" aria-label="${esc(c.title)}, zum Umdrehen antippen"><h3>${esc(c.title)}</h3><span class="turn" aria-hidden="true">↻</span></article>`;
+}
+function redraw(id,focus){
+  const el=board.querySelector(`.card[data-id="${CSS.escape(id)}"]`),c=byId(id);
+  if(el&&c){const t=document.createElement('div');t.innerHTML=cardHtml(c);const n=t.firstElementChild;el.replaceWith(n);if(focus)n.focus()}
+}
+function toggle(id){
+  const others=[...open].filter(x=>x!==id);
+  if(open.has(id))open.delete(id);else{open.clear();open.add(id)}
+  for(const o of others)redraw(o,false);
+  flipped=id;redraw(id,true);flipped=null;
+}
+const tl=$('#tl'),MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const pdate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const mctx=document.createElement('canvas').getContext('2d');
+function drawTL(){
+  const W=tl.clientWidth;if(!W)return;
+  const pts=cards.map(c=>({c,d:pdate(c.first)})).filter(p=>p.d).sort((a,b)=>a.d-b.d);
+  if(!pts.length){tl.innerHTML='<p class="tlempty">Sobald Conrad eine Gebärde zum ersten Mal zeigt, erscheint sie hier mit Monat und Jahr.</p>';return}
+  const day=864e5;let t0=pts[0].d.getTime(),t1=Math.max(pts[pts.length-1].d.getTime(),Date.now());
+  if(t1-t0<day*30){const mid=(t0+t1)/2;t0=mid-day*15;t1=mid+day*15}
+  const L=10,R=W-10,X=t=>L+(t-t0)/(t1-t0)*(R-L);
+  mctx.font='700 14px Figtree, system-ui, sans-serif';
+  const ends=[];
+  for(const p of pts){
+    p.x=X(p.d.getTime());p.ds=MON[p.d.getMonth()]+' '+p.d.getFullYear();
+    p.w=Math.max(mctx.measureText(p.c.title).width,mctx.measureText(p.ds).width*.95)+12;
+    p.cx=Math.min(Math.max(p.x,p.w/2),W-p.w/2);
+    let lane=-1;for(let i=0;i<8;i++){if((ends[i]??-1e9)<p.cx-p.w/2){lane=i;break}}
+    if(lane<0){lane=0;for(let i=1;i<8;i++)if(ends[i]<ends[lane])lane=i}
+    ends[lane]=p.cx+p.w/2;p.lane=lane;
   }
-  const save = () => {
-    try {
-      localStorage.setItem("songbook-test", JSON.stringify(S));
-    } catch (e) {
-    }
-  };
-  if (!S.tr || typeof S.tr !== "object") S.tr = {};
-  if (!S.size) S.size = Math.round(Math.min(22, Math.max(17, innerWidth / 42)));
-  const cls = (f) => [f.b && "b", f.i && "i", f.u && "u", f.hl && "hl"].filter(Boolean).join(" ");
-  const runsHTML = (r, base) => r.map(([t, f]) => runHTML2(t, f, base)).join("");
-  const lineText = (L) => L.r.map((x) => x[0]).join("");
-  const chars = (r) => {
-    const a = [];
-    for (const [t, f] of r) for (const c of t) a.push([c, f]);
-    return a;
-  };
-  const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "H"];
-  const NIDX = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, H: 11, B: 10 };
-  const CHORD_OK = /^[A-Ha-h]#?(?:[mM]?\d*|add\d+|sus\d*|dim|aug|\+|°|\d+|\(\d+\)|~|M\d+)*(?:\/[A-Ha-h]#?|\/\d+)?~?$/;
-  const trChord = (c, k) => c.replace(/^[A-Ha-h]#?/, (m) => shiftNote2(m, k)).replace(/\/([A-Ha-h]#?)/, (m, b) => "/" + shiftNote2(b, k));
-  const trToken = (tok, k) => tok.split(/([|()\-\u2013*,])/).map((p) => p && CHORD_OK.test(p) ? trChord(p, k) : p).join("");
-  const trKey = (key, k) => key ? key.replace(/^[A-Ha-h]#?/, (m) => shiftNote2(m, k)) : key;
-  const trOf = (s) => S.tr[s.id] || { n: 0, nc: false };
-  const shiftOf = (s) => {
-    const T = trOf(s);
-    return T.n + (T.nc ? s.capo : 0);
-  };
-  let LISTS = { order: ["Favoriten"], items: { Favoriten: [] } };
-  try {
-    const x = JSON.parse(localStorage.getItem("songbook-lists") || "null");
-    if (x && Array.isArray(x.order) && x.items) LISTS = x;
-  } catch (e) {
+  const up=Math.max(0,...pts.filter(p=>p.lane%2===0).map(p=>p.lane/2+1)),dn=Math.max(0,...pts.filter(p=>p.lane%2===1).map(p=>(p.lane-1)/2+1));
+  const rh=40,ay=10+up*rh+8,H=ay+8+dn*rh+6;
+  let ticks='';const s0=new Date(t0),months=(new Date(t1).getFullYear()-s0.getFullYear())*12+new Date(t1).getMonth()-s0.getMonth()+1,step=months>36?3:1;
+  for(let i=1;i<=months;i+=1){const m=new Date(s0.getFullYear(),s0.getMonth()+i,1);if(m.getTime()>t1)break;if((m.getMonth())%step)continue;const x=X(m.getTime());ticks+=`<line x1="${x}" x2="${x}" y1="${ay-4}" y2="${ay+4}" stroke="var(--line)" stroke-width="${m.getMonth()===0?2:1.5}"/>`}
+  const lab=pts.map(p=>{
+    const k=Math.floor(p.lane/2),upS=p.lane%2===0;
+    const wy=upS?ay-30-k*rh:ay+26+k*rh,ly2=upS?wy+20:wy-16;
+    return `<line x1="${p.x}" x2="${p.cx}" y1="${ay}" y2="${ly2}" stroke="#18ae79" stroke-opacity=".45"/><text class="w" x="${p.cx}" y="${wy}" text-anchor="middle">${esc(p.c.title)}</text><text class="d" x="${p.cx}" y="${wy+16}" text-anchor="middle">${p.ds}</text>`;
+  }).join('');
+  const dots=pts.map(p=>`<circle cx="${p.x}" cy="${ay}" r="6" fill="#18ae79" stroke="var(--card)" stroke-width="2"><title>${esc(p.c.title)}, ${p.ds}</title></circle>`).join('');
+  tl.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zeitstrahl der zuerst gezeigten Gebärden"><line x1="${L}" x2="${R}" y1="${ay}" y2="${ay}" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>${ticks}${lab}${dots}</svg>`;
+}
+const tro=new ResizeObserver(()=>drawTL());tro.observe(tl);
+const ADULTS=[['lisa','Lisa'],['norbert','Norbert'],['patricia','Patricia'],['johann','Johan']];
+function rankTable(el,vals){
+  const rows=ADULTS.map(([k,n])=>({n,v:vals(k)})).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n));
+  const best=rows[0]?.v||0;let r=0,prev=null;
+  el.innerHTML='<thead><tr><th>Platz</th><th>Person</th><th>Anzahl</th></tr></thead><tbody>'+rows.map((x,i)=>{if(x.v!==prev){r=i+1;prev=x.v}return `<tr${x.v===best&&best>0?' class="lead"':''}><td>${r}.</td><td>${x.n}</td><td>${x.v}</td></tr>`}).join('')+'</tbody>';
+}
+function drawStats(){
+  const st=$('#st-distinct');if(!st)return;
+  const n=cards.length,dn=cards.filter(c=>(c.desc||'').trim()).length,fn=cards.filter(c=>imgUrl(c.img)).length;
+  $('#st-care').innerHTML=[['Mit Beschreibung',dn],['Mit Foto',fn]].map(([t,v])=>`<div class="scard"><h2>${t}</h2><p class="big">${v} <small>von ${n} Zeichen</small></p><div class="pbar"><i style="width:${n?v/n*100:0}%"></i></div></div>`).join('');
+  rankTable(st,k=>cards.filter(c=>(Number((c.counts||{})[k])||0)>0).length);
+  rankTable($('#st-total'),k=>cards.reduce((s,c)=>s+(Number((c.counts||{})[k])||0),0));
+}
+function showView(){const on=location.hash==='#stats';document.body.classList.toggle('instats',on);$('#stats').hidden=!on;if(on){drawStats();scrollTo(0,0)}}
+function render(){
+  board.innerHTML=PH.map(p=>{
+    const list=sorted(p.id);
+    return `<section class="col" data-ph="${p.id}" style="--c:${p.c}"><h2><span>${p.name}</span><b>${cards.filter(c=>c.phase===p.id).length}</b></h2><div class="list">${
+      list.map(cardHtml).join('')
+      ||`<p class="empty">${q?'Keine Treffer':'Karten hierher ziehen'}</p>`}</div></section>`;
+  }).join('');
+  const n=cards.length,a=cards.filter(c=>c.phase==='aktiv').length,t=cards.filter(c=>c.phase==='training').length;
+  $('#sum').innerHTML=n?`Conrad nutzt <b>${a} von ${n}</b> Gebärden, <b>${cards.filter(c=>c.phase==='fokus').length}</b> sind Fokuswörter und <b>${t}</b> im Training.`:(loaded?'Noch keine Karten angelegt.':'Lernstand wird geladen …');
+  $('#bar').innerHTML=n?PH.map(p=>`<i style="width:${cards.filter(c=>c.phase===p.id).length/n*100}%;background:${p.c}"></i>`).join(''):'';
+  $('#starter').hidden=!(loaded&&n===0);
+  drawTL();drawStats();
+}
+
+async function save(c){
+  if(!db){toast('Nicht verbunden, Änderung nur auf diesem Gerät');return}
+  const {error}=await db.from('cards').upsert({id:c.id,title:c.title,description:c.desc||'',phase:c.phase,position:c.pos,image_url:c.img||null,counts:c.counts||{},hand:c.hand||null,first_shown:c.first||null,updated_at:new Date().toISOString()});
+  if(error){console.error(error);toast('Speichern hat nicht geklappt')}
+}
+async function remove(id){
+  cards=cards.filter(c=>c.id!==id);render();
+  if(db){const {error}=await db.from('cards').delete().eq('id',id);if(error){console.error(error);toast('Löschen hat nicht geklappt')}}
+}
+
+let tt;
+function toast(msg,canUndo){
+  $('#tmsg').textContent=msg;$('#tundo').hidden=!canUndo;$('#toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true},canUndo?7000:3500);
+}
+$('#tundo').addEventListener('click',()=>{
+  const u=undo.pop();if(!u)return;
+  const c={...u};const i=cards.findIndex(x=>x.id===c.id);
+  if(i>=0)cards[i]=c;else cards.push(c);
+  render();save(c);$('#toast').hidden=true;
+});
+function remember(c,msg){undo.push({...c});if(undo.length>30)undo.shift();toast(msg,true)}
+
+/* Drag and drop with pointer events (mouse: drag; touch: hold briefly, then drag) */
+function begin(d,x,y){
+  d.on=true;
+  const r=d.card.getBoundingClientRect();
+  d.dx=x-r.left;d.dy=y-r.top;
+  d.ghost=d.card.cloneNode(true);d.ghost.classList.add('ghost');d.ghost.removeAttribute('tabindex');
+  d.ghost.style.width=r.width+'px';
+  d.ghost.style.setProperty('--c',getComputedStyle(d.card).getPropertyValue('--c'));
+  document.body.appendChild(d.ghost);
+  d.slot=document.createElement('div');d.slot.className='slot';d.slot.style.height=r.height+'px';
+  d.card.after(d.slot);d.card.classList.add('src');
+  document.body.classList.add('dragging');
+  if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  move(x,y);
+}
+function move(x,y){
+  const d=drag;if(!d||!d.on)return;
+  d.ghost.style.left=(x-d.dx)+'px';d.ghost.style.top=(y-d.dy)+'px';
+  const el=document.elementFromPoint(x,y);const col=el&&el.closest('.col');
+  if(col){
+    const list=col.querySelector('.list');
+    const kids=[...list.querySelectorAll('.card:not(.src)')];
+    const before=kids.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2});
+    if(before){if(before.previousElementSibling!==d.slot)list.insertBefore(d.slot,before)}
+    else if(list.lastElementChild!==d.slot)list.appendChild(d.slot);
   }
-  if (!LISTS.items.Favoriten) {
-    LISTS.items.Favoriten = [];
-    LISTS.order.unshift("Favoriten");
-  }
-  const saveL = (quiet) => {
-    var _a, _b;
-    try {
-      localStorage.setItem("songbook-lists", JSON.stringify(LISTS));
-    } catch (e) {
-    }
-    if (!quiet) (_b = (_a = HK()).lists) == null ? void 0 : _b.call(_a, LISTS);
-  };
-  const inList = (n, id) => (LISTS.items[n] || []).includes(id);
-  let IX = {};
-  const LANG = { de: "Deutsch", en: "Englisch", it: "Italienisch", es: "Spanisch", "?": "Sonstige" };
-  const MOOD = { F: "fröhlich", R: "ruhig", M: "melancholisch", L: "romantisch", K: "rockig", N: "nachdenklich", S: "lustig" };
-  const OCC = { l: "Lagerfeuer", p: "Party", s: "Sommer & Urlaub", w: "Winter & Weihnachten", k: "Karneval", c: "Kinder" };
-  const GENRE = { pop: "Pop", rock: "Rock", punk: "Punk", metal: "Metal", schlager: "Schlager", lieder: "Liedermacher", folk: "Folk & Traditional", country: "Country", dance: "Dance", soul: "Soul & Oldies", hiphop: "Hip-Hop", musical: "Musical & Film", kinder: "Kinderlied" };
-  const DIFF = { 1: "leicht", 2: "mittel", 3: "schwer" };
-  const DEC = { a: "vor 1970", b: "70er", c: "80er", d: "90er", e: "2000er", f: "ab 2010" };
-  const yearTxt = (s) => s.year ? String(s.year) : s.trad ? "traditionell" : s.unreleased ? "unveröffentlicht" : "";
-  const decOf = (y) => !y ? "" : y < 1970 ? "a" : y < 1980 ? "b" : y < 1990 ? "c" : y < 2e3 ? "d" : y < 2010 ? "e" : "f";
-  const go = (d) => {
-    const ids = S.list && (LISTS.items[S.list] || []).filter((id) => id in IX);
-    if (ids && ids.length) {
-      let p = ids.indexOf(SONGS[S.idx].id);
-      p = p < 0 ? d > 0 ? 0 : ids.length - 1 : (p + d + ids.length) % ids.length;
-      S.idx = IX[ids[p]];
-    } else S.idx += d;
-    stop2();
-    scrollTo(0, 0);
-    render2();
-  };
-  const show = (k) => {
-    S.idx = k;
-    closePicker2();
-    stop2();
-    scrollTo(0, 0);
-    render2();
-  };
-  const N = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`´]/g, "").replace(/[^a-z0-9ß]+/g, " ").trim();
-  const F = { lang: "", capo: "", diff: "", iss: false, fam: false, mood: /* @__PURE__ */ new Set(), occ: /* @__PURE__ */ new Set(), genre: /* @__PURE__ */ new Set(), dec: /* @__PURE__ */ new Set(), y1: 0, y2: 0, sort: "t" };
-  const GROUPS = [
-    { k: "mood", t: "Stimmung", o: MOOD, multi: true },
-    { k: "occ", t: "Anlass", o: OCC, multi: true },
-    { k: "diff", t: "Schwierigkeit", o: DIFF },
-    { k: "genre", t: "Genre", o: GENRE, multi: true },
-    { k: "lang", t: "Sprache", o: { de: "Deutsch", en: "Englisch", x: "Andere" } },
-    { k: "capo", t: "Capo", o: { 1: "mit Capo", 0: "ohne Capo" } },
-    { k: "fam", t: "Sonstiges", o: { fam: "familientauglich" }, flag: true },
-    { k: "iss", t: "", o: { iss: "nur mit Hinweisen" }, flag: true },
-    { k: "dec", t: "Jahrzehnt", o: DEC, multi: true }
-  ];
-  const yearIn = () => {
-    const a = parseInt($("y1").value) || 0, b = parseInt($("y2").value) || 0;
-    F.y1 = a >= 1e3 ? a : 0;
-    F.y2 = b >= 1e3 ? b : 0;
-    drawFilters2();
-    drawList2();
-  };
-  $("y1").oninput = $("y2").oninput = yearIn;
-  document.querySelectorAll("[data-sort]").forEach((b) => b.onclick = () => {
-    F.sort = b.dataset.sort;
-    document.querySelectorAll("[data-sort]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    drawList2();
-  });
-  $("fchips").onclick = (e) => {
-    const b = e.target.closest("[data-g]");
-    if (!b) return;
-    const g = GROUPS.find((x) => x.k === b.dataset.g), v = b.dataset.v;
-    if (g.flag) F[g.k] = !F[g.k];
-    else if (g.multi) F[g.k].has(v) ? F[g.k].delete(v) : F[g.k].add(v);
-    else F[g.k] = F[g.k] === v ? "" : v;
-    drawFilters2();
-    drawList2();
-  };
-  $("ftog").onclick = () => {
-    const o = $("fbox").hidden;
-    $("fbox").hidden = !o;
-    $("ftog").setAttribute("aria-expanded", o);
-  };
-  $("freset").onclick = () => {
-    Object.assign(F, { lang: "", capo: "", diff: "", iss: false, fam: false, y1: 0, y2: 0 });
-    $("y1").value = $("y2").value = "";
-    ["mood", "occ", "genre", "dec"].forEach((k) => F[k].clear());
-    drawFilters2();
-    drawList2();
-  };
-  let shown = [];
-  $("pick").onclick = openPicker2;
-  $("close").onclick = closePicker2;
-  $("q").oninput = drawList2;
-  $("q").onkeydown = (e) => {
-    if (e.key === "Enter" && shown[0]) show(shown[0].k);
-  };
-  $("list").onclick = (e) => {
-    const mv = e.target.closest("[data-mv]"), rm = e.target.closest("[data-rm]");
-    if (mv || rm) {
-      const a = LISTS.items[S.list];
-      if (!a) return;
-      if (rm) {
-        a.splice(a.indexOf(rm.dataset.rm), 1);
-      } else {
-        const i = a.indexOf(mv.dataset.id), j = i + +mv.dataset.mv;
-        if (j >= 0 && j < a.length) [a[i], a[j]] = [a[j], a[i]];
-      }
-      saveL();
-      drawLRow2();
-      drawList2();
-      const again = $("list").querySelector(`[data-id="${CSS.escape((mv || rm).dataset.id || "")}"][data-mv="${mv ? mv.dataset.mv : ""}"]`);
-      again && again.focus();
-      return;
-    }
-    const b = e.target.closest("button[data-k]");
-    if (b) show(+b.dataset.k);
-  };
-  let lrowMode = "";
-  $("lrow").onclick = (e) => {
-    const t = e.target.closest("button");
-    if (!t) return;
-    if (t.dataset.l !== void 0) {
-      S.list = t.dataset.l;
-      lrowMode = "";
-      save();
-      drawLRow2();
-      drawList2();
-      render2();
-      return;
-    }
-    if (t.id === "lren1") lrowMode = "ren";
-    else if (t.id === "ldel1") lrowMode = "del";
-    else if (t.id === "ldelno" || t.id === "lrenno") lrowMode = "";
-    else if (t.id === "ldelok") {
-      LISTS.order = LISTS.order.filter((n) => n !== S.list);
-      delete LISTS.items[S.list];
-      S.list = "";
-      saveL();
-      save();
-      lrowMode = "";
-      drawList2();
-      render2();
-    } else if (t.id === "lrenok") {
-      renameList2();
-      return;
-    }
-    drawLRow2();
-  };
-  $("lrow").onkeydown = (e) => {
-    if (e.target.id === "lren") {
-      if (e.key === "Enter") renameList2();
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        lrowMode = "";
-        drawLRow2();
-      }
-    }
-  };
-  $("lists").onclick = () => {
-    stop2();
-    drawLDlg2();
-    $("lmsg").textContent = "";
-    $("ldlg").hidden = false;
-    document.body.style.overflow = "hidden";
-    $("ldchips").querySelector("button").focus();
-  };
-  const closeLDlg = () => {
-    $("ldlg").hidden = true;
-    document.body.style.overflow = "";
-    render2();
-    $("lists").focus();
-  };
-  $("ldclose").onclick = closeLDlg;
-  $("ldlg").onclick = (e) => {
-    if (e.target === $("ldlg")) closeLDlg();
-  };
-  $("ldchips").onclick = (e) => {
-    const b = e.target.closest("[data-n]");
-    if (!b) return;
-    toggleIn2(b.dataset.n, SONGS[S.idx].id);
-    drawLDlg2();
-    $("ldchips").querySelector(`[data-n="${CSS.escape(b.dataset.n)}"]`).focus();
-  };
-  $("ladd").onclick = addList2;
-  $("lnew").onkeydown = (e) => {
-    if (e.key === "Enter") addList2();
-  };
-  $("lexp").onclick = () => {
-    $("lcode").value = JSON.stringify(LISTS);
-    $("lcode").select();
-    $("lmsg").textContent = "Code markiert – jetzt kopieren.";
-    try {
-      navigator.clipboard.writeText($("lcode").value).then(() => $("lmsg").textContent = "Code in die Zwischenablage kopiert.", () => {
-      });
-    } catch (e) {
-    }
-  };
-  $("limp").onclick = () => {
-    let x;
-    try {
-      x = JSON.parse($("lcode").value);
-    } catch (e) {
-    }
-    if (!x || !Array.isArray(x.order) || !x.items) {
-      $("lmsg").textContent = "Das ist kein gültiger Listen-Code.";
-      return;
-    }
-    let n = 0;
-    for (const name of x.order) {
-      const src = x.items[name];
-      if (typeof name !== "string" || !Array.isArray(src)) continue;
-      if (!LISTS.items[name]) {
-        LISTS.items[name] = [];
-        LISTS.order.push(name);
-      }
-      for (const id of src) if (typeof id === "string" && !LISTS.items[name].includes(id)) {
-        LISTS.items[name].push(id);
-        n++;
-      }
-    }
-    saveL();
-    drawLDlg2();
-    $("lmsg").textContent = `Übernommen: ${n} Einträge ergänzt.`;
-  };
-  $("fav").onclick = () => {
-    toggleIn2("Favoriten", SONGS[S.idx].id);
-    render2();
-  };
-  const trBy = (d) => {
-    const s = SONGS[S.idx], o = __spreadValues({}, trOf(s));
-    o.n += d;
-    setTr2(s, o);
-    render2();
-  };
-  $("trdn").onclick = () => trBy(-1);
-  $("trup").onclick = () => trBy(1);
-  $("trv").onclick = () => {
-    const s = SONGS[S.idx];
-    setTr2(s, { n: 0, nc: trOf(s).nc });
-    render2();
-  };
-  drawFilters2();
-  $("rand").onclick = () => {
-    const f = filtered2();
-    if (f.length) show(f[Math.floor(Math.random() * f.length)].k);
-  };
-  $("prev").onclick = () => go(-1);
-  $("next").onclick = () => go(1);
-  $("v2").onclick = () => {
-    S.variant = "orig";
-    render2();
-  };
-  $("v1").onclick = () => {
-    S.variant = "flow";
-    render2();
-  };
-  $("fitw").onclick = () => {
-    S.fit = "w";
-    render2();
-  };
-  $("fitp").onclick = () => {
-    S.fit = "p";
-    render2();
-  };
-  $("smaller").onclick = () => {
-    S.size = Math.max(11, S.size - 1);
-    render2();
-  };
-  $("bigger").onclick = () => {
-    S.size = Math.min(40, S.size + 1);
-    render2();
-  };
-  let playing = false, last = 0, acc = 0, lock = null;
-  async function wake() {
-    try {
-      if (!lock && navigator.wakeLock) {
-        lock = await navigator.wakeLock.request("screen");
-        lock.addEventListener("release", () => lock = null);
-      }
-    } catch (e) {
+  const m=70;
+  if(y<m)scrollBy(0,-14);else if(y>innerHeight-m)scrollBy(0,14);
+}
+function drop(){
+  const d=drag;drag=null;if(!d)return;
+  clearTimeout(d.t);
+  if(!d.on)return;
+  document.body.classList.remove('dragging');
+  d.ghost.remove();
+  const col=d.slot.closest('.col');const c=byId(d.id);
+  if(col&&c){
+    const sib=(el,dir)=>{while(el&&(el=el[dir])){if(el.classList.contains('card')&&!el.classList.contains('src'))return byId(el.dataset.id)}return null};
+    const a=sib(d.slot,'previousElementSibling'),b=sib(d.slot,'nextElementSibling');
+    const pos=a&&b?(a.pos+b.pos)/2:a?a.pos+1:b?b.pos-1:0;
+    const ph=col.dataset.ph;
+    if(ph!==c.phase||pos!==c.pos){
+      const old={...c};c.phase=ph;c.pos=pos;save(c);
+      remember(old,ph!==old.phase?`„${c.title}“ → ${phOf(ph).name}`:'Reihenfolge geändert');
     }
   }
-  const CRC = (() => {
-    const t = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) {
-      let c = n;
-      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
-      t[n] = c >>> 0;
-    }
-    return t;
-  })();
-  const crc32 = (b) => {
-    let c = 4294967295;
-    for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ c >>> 8;
-    return (c ^ 4294967295) >>> 0;
-  };
-  const enc = new TextEncoder();
-  async function deflate(u8) {
-    if (typeof CompressionStream === "undefined") return null;
-    try {
-      return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
-    } catch (e) {
-      return null;
-    }
+  d.slot.remove();
+  if(pending){pending=false;reload()}else render();
+}
+board.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  const card=e.target.closest('.card');if(!card||e.button>0)return;
+  const d={card,id:card.dataset.id,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse'};
+  drag=d;
+  if(d.touch)d.t=setTimeout(()=>{if(drag===d)begin(d,d.x,d.y)},260);
+});
+addEventListener('pointermove',e=>{
+  const d=drag;if(!d)return;
+  if(!d.on){
+    const dist=Math.hypot(e.clientX-d.x,e.clientY-d.y);
+    if(d.touch){if(dist>10){clearTimeout(d.t);drag=null}return}
+    if(dist>6)begin(d,e.clientX,e.clientY);else return;
   }
-  async function makeZip(files, compress) {
-    const parts = [], cd = [];
-    let off = 0;
-    const d = /* @__PURE__ */ new Date(), dt = (d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1) & 65535, dd = (d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate()) & 65535;
-    for (const f of files) {
-      const nm = enc.encode(f.name), crc = crc32(f.data);
-      let body = f.data, meth = 0;
-      if (compress) {
-        const z = await deflate(f.data);
-        if (z && z.length < f.data.length) {
-          body = z;
-          meth = 8;
-        }
-      }
-      const h = new DataView(new ArrayBuffer(30));
-      h.setUint32(0, 67324752, true);
-      h.setUint16(4, 20, true);
-      h.setUint16(6, 2048, true);
-      h.setUint16(8, meth, true);
-      h.setUint16(10, dt, true);
-      h.setUint16(12, dd, true);
-      h.setUint32(14, crc, true);
-      h.setUint32(18, body.length, true);
-      h.setUint32(22, f.data.length, true);
-      h.setUint16(26, nm.length, true);
-      h.setUint16(28, 0, true);
-      parts.push(h, nm, body);
-      const c = new DataView(new ArrayBuffer(46));
-      c.setUint32(0, 33639248, true);
-      c.setUint16(4, 20, true);
-      c.setUint16(6, 20, true);
-      c.setUint16(8, 2048, true);
-      c.setUint16(10, meth, true);
-      c.setUint16(12, dt, true);
-      c.setUint16(14, dd, true);
-      c.setUint32(16, crc, true);
-      c.setUint32(20, body.length, true);
-      c.setUint32(24, f.data.length, true);
-      c.setUint16(28, nm.length, true);
-      c.setUint32(42, off, true);
-      cd.push(c, nm);
-      off += 30 + nm.length + body.length;
+  move(e.clientX,e.clientY);
+});
+addEventListener('touchmove',e=>{
+  if(drag&&drag.on){e.preventDefault();const t=e.touches[0];if(t)move(t.clientX,t.clientY)}
+},{passive:false});
+addEventListener('pointerup',()=>{
+  const d=drag;if(!d)return;
+  if(!d.on){
+    clearTimeout(d.t);drag=null;const now=Date.now();
+    if(tap&&tap.id===d.id&&now-tap.t<320){clearTimeout(tap.timer);tap=null;openEdit(d.id)}
+    else{if(tap)clearTimeout(tap.timer);const id=d.id;tap={id,t:now,timer:setTimeout(()=>{tap=null;toggle(id)},280)}}
+    return}
+  drop();
+});
+addEventListener('touchend',()=>{if(drag&&drag.on)drop()});
+addEventListener('pointercancel',()=>{if(drag&&!drag.on){clearTimeout(drag.t);drag=null}});
+board.addEventListener('contextmenu',e=>{if(e.target.closest('.card'))e.preventDefault()});
+board.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(c.dataset.id)}});
+board.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='e'||e.key==='F2')){e.preventDefault();openEdit(c.dataset.id)}});
+
+/* Edit dialog */
+const dlg=$('#dlg');let editing=null,newFile=null,dropImg=false;
+$('#f-phase').innerHTML=PH.map(p=>`<label class="seg" style="--c:${p.c}"><input type="radio" name="ph" value="${p.id}" id="f-ph-${p.id}">${p.name}</label>`).join('');
+let curSrc=null;
+function preview(src){curSrc=src||null;$('#f-prev').innerHTML=src?`<img src="${esc(src)}" alt="">`:hand;$('#f-noimg').hidden=!src;$('#f-draw').hidden=!src}
+let cnt={},hnd=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const deDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${m[3]}.${m[2]}.${m[1]}`:''};
+function drawFirst(){const show=(cnt.conrad||0)>0||!!$('#f-first').value;$('#f-firstbox').hidden=!show}
+$('#f-first').addEventListener('change',()=>{const c=editing&&byId(editing);if(c){c.first=$('#f-first').value||null;save(c);render()}});
+const HAND={ein:'Einhändig',beid:'Beidhändig'};
+function drawHand(){for(const b of document.querySelectorAll('#f-hand button'))b.setAttribute('aria-pressed',String(b.dataset.h===hnd))}
+$('#f-hand').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;hnd=hnd===b.dataset.h?null:b.dataset.h;drawHand();if(hnd){const t=$('#f-desc');t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
+function drawCnts(){
+  $('#f-cnts').innerHTML=WHO.map(([k,n])=>`<div class="cnt${k==='conrad'?' kid':''}"><button type="button" class="inc" data-k="${k}" data-d="1" aria-label="Gezeigt durch ${n}, plus eins"><span>Gezeigt durch ${n}</span><b id="cnt-${k}">${cnt[k]||0}</b></button><button type="button" class="minus" data-k="${k}" data-d="-1" aria-label="${n} minus eins (Korrektur)">−</button></div>`).join('');
+}
+$('#f-cnts').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  const k=b.dataset.k,prev=cnt[k]||0;cnt[k]=Math.max(0,prev+Number(b.dataset.d));
+  $('#cnt-'+k).textContent=cnt[k];
+  if(b.classList.contains('inc')){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  const c=editing&&byId(editing);
+  const win=k==='conrad'&&prev===0&&cnt[k]>0;
+  if(win&&!$('#f-first').value)$('#f-first').value=today();
+  drawFirst();
+  if(c){
+    c.counts={...cnt};c.first=$('#f-first').value||null;
+    if(k==='conrad'&&cnt[k]>0&&c.phase!=='aktiv'){
+      const l=cards.filter(x=>x.phase==='aktiv');c.phase='aktiv';c.pos=l.length?Math.max(...l.map(x=>x.pos))+1:0;
+      $('#f-ph-aktiv').checked=true;
     }
-    const cdSize = cd.reduce((a, x) => a + x.byteLength, 0);
-    const e = new DataView(new ArrayBuffer(22));
-    e.setUint32(0, 101010256, true);
-    e.setUint16(8, files.length, true);
-    e.setUint16(10, files.length, true);
-    e.setUint32(12, cdSize, true);
-    e.setUint32(16, off, true);
-    return new Blob([...parts, ...cd, e], { type: "application/zip" });
+    save(c);render();
+  }else if(k==='conrad'&&cnt[k]>0)$('#f-ph-aktiv').checked=true;
+  if(win)fireworks(($('#f-title').value.trim()||'die Gebärde'));
+});
+function fireworks(name){
+  const host=dlg.open?dlg:pdlg.open?pdlg:document.body;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast(`Conrad hat „${name}“ gezeigt!`);return}
+  const cv=document.createElement('canvas');cv.className='fw';host.appendChild(cv);
+  const W=innerWidth,H=innerHeight,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;
+  const g=cv.getContext('2d');g.scale(r,r);
+  const cols=['#4255ff','#18ae79','#ff983a','#ffcd1f','#ff725b','#c35cff','#ffffff'];
+  const ps=[];
+  for(let b=0;b<5;b++){
+    const x=W*(.15+.7*Math.random()),y=H*(.15+.35*Math.random()),c1=cols[b%6],c2=cols[(b+3)%7];
+    for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*5.5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:i%2?c1:c2,d:b*110})}
   }
-  const xesc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const DOCX_CT = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
-  const DOCX_RELS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
-  const DOC_RELS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
-  const FONT = '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>';
-  const stylesXml = (base) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${FONT}<w:sz w:val="${Math.round(base * 2)}"/><w:szCs w:val="${Math.round(base * 2)}"/><w:lang w:val="de-DE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
-  async function songDocx(s) {
-    return new Uint8Array(await (await makeZip([
-      { name: "[Content_Types].xml", data: enc.encode(DOCX_CT) },
-      { name: "_rels/.rels", data: enc.encode(DOCX_RELS) },
-      { name: "word/_rels/document.xml.rels", data: enc.encode(DOC_RELS) },
-      { name: "word/document.xml", data: enc.encode(docXml2(s)) },
-      { name: "word/styles.xml", data: enc.encode(stylesXml(s.base || 12)) }
-    ], true)).arrayBuffer());
+  const t0=performance.now(),msg=`Conrad kann „${name}“!`;
+  const f=t=>{
+    const e=t-t0;g.clearRect(0,0,W,H);
+    for(const p of ps){const te=e-p.d;if(te<0)continue;p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.985;p.vy*=.985;
+      g.globalAlpha=Math.max(0,1-te/950);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.8,0,7);g.fill()}
+    g.globalAlpha=Math.max(0,Math.min(1,e/150,(1400-e)/300));
+    g.font='700 '+Math.min(40,W/14)+'px Figtree,system-ui,sans-serif';g.textAlign='center';
+    g.lineWidth=6;g.strokeStyle='#2e3856';g.strokeText(msg,W/2,H*.62);g.fillStyle='#fff';g.fillText(msg,W/2,H*.62);
+    if(e<1400)requestAnimationFrame(f);else cv.remove();
+  };
+  requestAnimationFrame(f);
+}
+function openEdit(id){
+  const c=id?byId(id):null;editing=c?c.id:null;newFile=null;dropImg=false;
+  $('#dlgT').textContent=c?'Karte bearbeiten':'Neue Karte';
+  $('#f-title').value=c?c.title:'';$('#f-desc').value=c?(c.desc||''):'';
+  $('#f-ph-'+(c?c.phase:'backlog')).checked=true;
+  $('#f-img').value='';preview(c&&c.img?imgUrl(c.img):null);
+  $('#f-del').hidden=!c;
+  if(!assets)$('.filebtn').title='Bilder hochladen ist hier nicht verfügbar';
+  cnt={...((c&&c.counts)||{})};drawCnts();hnd=(c&&c.hand)||null;drawHand();$('#f-first').value=(c&&c.first)||'';drawFirst();
+  $('#f-care').hidden=!careMode;$('#f-save').textContent=careMode?'Speichern & weiter':'Speichern';
+  dlg.showModal();if(!c)$('#f-title').focus();
+}
+/* Auf Foto malen */
+const ddlg=$('#ddlg'),dcv=$('#dcv'),dctx=dcv.getContext('2d'),COLS=[['#ff3b30','Rot'],['#ff9500','Orange'],['#ffcc00','Gelb'],['#34c759','Grün'],['#4255ff','Blau'],['#ffffff','Weiß'],['#111111','Schwarz']];
+let dimg=null,strokes=[],cur=null,dcol=COLS[0][0];
+$('#d-cols').innerHTML=COLS.map(([c,n])=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${c===dcol}"></button>`).join('');
+$('#d-cols').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;dcol=b.dataset.c;for(const x of $('#d-cols').children)x.setAttribute('aria-pressed',String(x===b))});
+function dredraw(){
+  dctx.drawImage(dimg,0,0,dcv.width,dcv.height);
+  const lw=Math.max(dcv.width,dcv.height)/60;
+  for(const s of strokes){
+    dctx.strokeStyle=s.c;dctx.lineWidth=lw;dctx.lineCap='round';dctx.lineJoin='round';
+    dctx.beginPath();s.p.forEach(([x,y],i)=>i?dctx.lineTo(x,y):dctx.moveTo(x,y));
+    if(s.p.length===1)dctx.lineTo(s.p[0][0]+.1,s.p[0][1]);
+    dctx.stroke();
   }
-  const cleanSong = (s) => {
-    const o = {};
-    for (const k in s) if (k[0] !== "_") o[k] = s[k];
-    return o;
+  $('#d-undo').disabled=!strokes.length;
+}
+function dfit(){
+  const st=$('#d-stage'),W=st.clientWidth-16,H=st.clientHeight-16;if(!dimg||W<=0||H<=0)return;
+  const k=Math.min(W/dcv.width,H/dcv.height);dcv.style.width=Math.floor(dcv.width*k)+'px';dcv.style.height=Math.floor(dcv.height*k)+'px';
+}
+const dro=new ResizeObserver(dfit);dro.observe($('#d-stage'));
+const dpt=e=>{const r=dcv.getBoundingClientRect();return[(e.clientX-r.left)*dcv.width/r.width,(e.clientY-r.top)*dcv.height/r.height]};
+dcv.addEventListener('pointerdown',e=>{e.preventDefault();dcv.setPointerCapture(e.pointerId);cur={c:dcol,p:[dpt(e)]};strokes.push(cur);dredraw()});
+dcv.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(dpt(e));dredraw()});
+const dend=()=>{cur=null};
+dcv.addEventListener('pointerup',dend);dcv.addEventListener('pointercancel',dend);
+$('#d-undo').addEventListener('click',()=>{strokes.pop();dredraw()});
+$('#d-cancel').addEventListener('click',()=>ddlg.close());
+$('#f-draw').addEventListener('click',()=>{
+  if(!curSrc)return;
+  const img=new Image();
+  if(!curSrc.startsWith('blob:'))img.crossOrigin='anonymous';
+  img.onload=()=>{
+    const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    dcv.width=Math.round(img.naturalWidth*k);dcv.height=Math.round(img.naturalHeight*k);
+    dimg=img;strokes=[];cur=null;ddlg.showModal();dredraw();requestAnimationFrame(dfit);
   };
-  const fname = (s) => s.id.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim() || "Lied";
-  const today = () => {
-    const d = /* @__PURE__ */ new Date(), p = (n) => String(n).padStart(2, "0");
-    return `${p(d.getFullYear() % 100)}${p(d.getMonth() + 1)}${p(d.getDate())}`;
-  };
-  const bkName = () => `${today()}_Backup_Songbook`;
-  async function buildBackup(onProg) {
-    const dir = `${bkName()}/`, files = [], used = /* @__PURE__ */ new Set();
-    for (let i = 0; i < SONGS.length; i++) {
-      let n = fname(SONGS[i]);
-      while (used.has(n.toLowerCase())) n += "_";
-      used.add(n.toLowerCase());
-      files.push({ name: dir + "Lieder/" + n + ".docx", data: await songDocx(SONGS[i]) });
-      if (i % 20 === 0) {
-        onProg && onProg(i / SONGS.length);
-        await new Promise((r) => setTimeout(r));
-      }
-    }
-    const data = { format: "songbook-backup", version: 1, erstellt: (/* @__PURE__ */ new Date()).toISOString(), lieder: SONGS.map(cleanSong), listen: LISTS, transponierung: S.tr || {} };
-    files.push({ name: dir + "songbook-daten.json", data: enc.encode(JSON.stringify(data)) });
-    onProg && onProg(1);
-    return { blob: await makeZip(files, false), name: `${bkName()}.zip` };
+  img.onerror=()=>toast('Foto konnte nicht zum Malen geladen werden');
+  img.src=curSrc;
+});
+$('#d-done').addEventListener('click',()=>{
+  if(!strokes.length){ddlg.close();return}
+  try{
+    dcv.toBlob(b=>{
+      if(!b){toast('Bemaltes Foto konnte nicht übernommen werden');return}
+      newFile=b;dropImg=false;preview(URL.createObjectURL(b));ddlg.close();
+      toast('Bemaltes Foto übernommen. Zum Sichern „Speichern“ tippen.');
+    },'image/jpeg',.9);
+  }catch(err){toast('Bemaltes Foto konnte nicht übernommen werden')}
+});
+
+$('#f-img').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!assets){toast('Bilder hochladen ist hier nicht verfügbar');e.target.value='';return}
+  newFile=f;dropImg=false;preview(URL.createObjectURL(f));
+});
+$('#f-noimg').addEventListener('click',()=>{newFile=null;dropImg=true;$('#f-img').value='';preview(null)});
+$('#f-cancel').addEventListener('click',()=>{careMode=false;dlg.close()});
+$('#f-del').addEventListener('click',()=>{
+  const c=byId(editing);dlg.close();if(!c)return;
+  remember(c,`„${c.title}“ gelöscht`);remove(c.id);if(careMode)nextCare();
+});
+async function shrink(f){
+  try{
+    const b=await createImageBitmap(f);const s=Math.min(1,1000/Math.max(b.width,b.height));
+    const cv=document.createElement('canvas');cv.width=Math.round(b.width*s);cv.height=Math.round(b.height*s);
+    cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);
+    return await new Promise(r=>cv.toBlob(x=>r(x||f),'image/jpeg',.85));
+  }catch(e){return f}
+}
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const title=$('#f-title').value.trim();if(!title){$('#f-title').focus();return}
+  const ph=(document.querySelector('input[name=ph]:checked')||{}).value||'backlog';
+  const old=editing?byId(editing):null;
+  const c=old?{...old}:{id:uid(),img:null};
+  c.title=title;c.desc=$('#f-desc').value.trim();c.counts={...cnt};c.hand=hnd;c.first=$('#f-first').value||null;
+  if(!old||old.phase!==ph){const l=cards.filter(x=>x.phase===ph);c.pos=l.length?Math.max(...l.map(x=>x.pos))+1:0}
+  c.phase=ph;
+  const btn=$('#f-save');
+  if(newFile&&assets){
+    btn.disabled=true;btn.textContent='Lädt hoch …';
+    try{c.img=await assets.upload(await shrink(newFile))}
+    catch(err){toast(err&&err.message?String(err.message):'Bild-Upload hat nicht geklappt')}
+    btn.disabled=false;btn.textContent=careMode?'Speichern & weiter':'Speichern';
+  }else if(dropImg)c.img=null;
+  const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);
+  render();save(c);dlg.close();
+  if(careMode){nextCare();return}
+  toast(old?'Gespeichert':`„${c.title}“ angelegt`);
+});
+$('#add').addEventListener('click',()=>openEdit(null));
+$('#statsbtn').addEventListener('click',()=>{location.hash='stats'});
+$('#back').addEventListener('click',()=>{location.hash='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}showView()});
+addEventListener('hashchange',showView);showView();
+
+/* Beschreibungen pflegen: erst fehlende Beschreibung, dann fehlende Kategorie, dann fehlendes Foto */
+let careMode=false,careSeen=new Set();
+const TIERS=[
+  {miss:c=>!(c.desc||'').trim(),label:n=>`Beschreibung fehlt · noch ${n} Karte${n===1?'':'n'} ohne Beschreibung`,focus:'#f-desc'},
+  {miss:c=>!c.hand,label:n=>`Einhändig oder beidhändig fehlt · noch ${n} Karte${n===1?'':'n'}`,focus:'#f-hand button'},
+  {miss:c=>!imgUrl(c.img),label:n=>`Foto fehlt · noch ${n} Karte${n===1?'':'n'} ohne Foto`,focus:'.filebtn input'}
+];
+function nextCare(){
+  for(const [ti,t] of TIERS.entries()){
+    const all=cards.filter(t.miss),open=all.filter(c=>!careSeen.has(ti+':'+c.id));
+    if(!open.length)continue;
+    const c=open[Math.floor(Math.random()*open.length)];careSeen.add(ti+':'+c.id);
+    openEdit(c.id);
+    $('#dlgT').textContent=c.title;$('#f-care').textContent=t.label(all.length);
+    const f=document.querySelector(t.focus);if(f)setTimeout(()=>f.focus(),50);
+    return;
   }
-  window.__songbookBackup = { buildBackup, songDocx, docXml: docXml2 };
-  const fnv = (t) => {
-    let h = 2166136261;
-    for (let i = 0; i < t.length; i++) {
-      h ^= t.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
-  };
-  const songHash = (s) => fnv(JSON.stringify(cleanSong(s)));
-  const listHash = () => fnv(JSON.stringify(LISTS) + JSON.stringify(S.tr || {}));
-  let BK = null;
-  try {
-    BK = JSON.parse(localStorage.getItem("songbook-backup") || "null");
-  } catch (e) {
-  }
-  let DL = null;
-  const dlReady = (async () => {
-    var _a;
-    try {
-      DL = ((_a = window.claude) == null ? void 0 : _a.use) ? await window.claude.use("downloads") : null;
-    } catch (e) {
-      DL = null;
-    }
-    if (!DL && !window.claude) DL = { save: async ({ filename, data }) => {
-      const u = URL.createObjectURL(data), a = document.createElement("a");
-      a.href = u;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(u), 6e4);
-      return { status: "saved" };
-    } };
-  })();
-  $("bk").onclick = () => {
-    drawBk2();
-    $("bkmsg").textContent = "";
-    $("bkdlg").hidden = false;
-    $("bkgo").focus();
-  };
-  const closeBk = () => {
-    $("bkdlg").hidden = true;
-    $("bk").focus();
-  };
-  $("bkclose").onclick = closeBk;
-  $("bkdlg").onclick = (e) => {
-    if (e.target === $("bkdlg")) closeBk();
-  };
-  $("bkgo").onclick = async () => {
-    const b = $("bkgo");
-    b.disabled = true;
-    $("bkprog").hidden = false;
-    $("bkmsg").textContent = "Word-Dateien werden erstellt …";
-    try {
-      const { blob, name } = await buildBackup((p) => {
-        $("bkprog").value = p;
-        $("bkmsg").textContent = `Word-Dateien werden erstellt … ${Math.round(p * 100)} %`;
-      });
-      $("bkmsg").textContent = `Fertig (${(blob.size / 1048576).toFixed(1)} MB) – wird gespeichert …`;
-      await dlReady;
-      if (!DL) {
-        $("bkmsg").textContent = "Speichern ist in dieser Ansicht nicht möglich. Öffne die App im Browser auf claude.ai.";
-        return;
-      }
-      try {
-        await DL.save({ filename: name, data: blob });
-      } catch (e) {
-        const m = { declined: "Speichern abgebrochen – es wurde kein Backup gespeichert.", rate_limited: "Gerade läuft schon ein Speichern. Bitte gleich nochmal versuchen.", host_unavailable: "Diese App kann keine Dateien speichern. Bitte im Browser oder am Computer öffnen." };
-        $("bkmsg").textContent = m[e && e.code] || "Speichern hat nicht geklappt. Bitte nochmal versuchen.";
-        return;
-      }
-      BK = { at: (/* @__PURE__ */ new Date()).toISOString(), h: Object.fromEntries(SONGS.map((s) => [s.id, songHash(s)])), l: listHash() };
-      try {
-        localStorage.setItem("songbook-backup", JSON.stringify(BK));
-      } catch (e) {
-      }
-      drawBk2();
-      $("bkmsg").textContent = "Backup gespeichert.";
-    } catch (e) {
-      $("bkmsg").textContent = "Beim Erstellen ist ein Fehler aufgetreten.";
-    } finally {
-      b.disabled = false;
-      $("bkprog").hidden = true;
-    }
-  };
-  $("play").onclick = $("fab").onclick = () => playing ? stop2() : start2();
-  $("slower").onclick = $("fslow").onclick = () => setSpeed2(-1);
-  $("faster").onclick = $("ffast").onclick = () => setSpeed2(1);
-  document.addEventListener("pointerdown", wake, { once: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && playing) wake();
-  });
-  addEventListener("keydown", (e) => {
-    if (!$("bkdlg").hidden) {
-      if (e.key === "Escape") closeBk();
-      return;
-    }
-    if (!$("ldlg").hidden) {
-      if (e.key === "Escape") closeLDlg();
-      return;
-    }
-    if (!$("picker").hidden) {
-      if (e.key === "Escape") closePicker2();
-      return;
-    }
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-    if (document.querySelector(".sbdlg:not([hidden])")) return;
-    if (e.key === "ArrowRight") go(1);
-    else if (e.key === "ArrowLeft") go(-1);
-    else if (e.key === " ") {
-      e.preventDefault();
-      playing ? stop2() : start2();
-    }
-  });
-  new ResizeObserver(() => S.variant === "orig" ? fitOrig2() : fitTabs2()).observe($("view"));
-  document.fonts && document.fonts.ready.then(() => SONGS.length && (S.variant === "orig" ? fitOrig2() : fitTabs2()));
-  window.SONGBOOK_APP = {
-    get songs() {
-      return SONGS;
-    },
-    get lists() {
-      return LISTS;
-    },
-    get state() {
-      return S;
-    },
-    get current() {
-      return SONGS[S.idx];
-    },
-    setLists(x) {
-      if (x && Array.isArray(x.order) && x.items) {
-        LISTS = x;
-        if (!LISTS.items.Favoriten) {
-          LISTS.items.Favoriten = [];
-          LISTS.order.unshift("Favoriten");
-        }
-        saveL(true);
-        if (SONGS.length) render2();
-      }
-    },
-    setTrAll(x) {
-      S.tr = x && typeof x === "object" ? x : {};
-      save();
-      if (SONGS.length) render2();
-    },
-    replaceSongs(list, keepId) {
-      const id = keepId || (SONGS[S.idx] || {}).id;
-      prep2(list);
-      const k = SONGS.findIndex((s) => s.id === id);
-      S.idx = k >= 0 ? k : 0;
-      if (SONGS.length) render2();
-      drawBk2();
-    },
-    goTo(id) {
-      const k = IX[id];
-      if (k === void 0) return false;
-      S.idx = k;
-      S.list = "";
-      render2();
-      window.scrollTo({ top: 0 });
-      return true;
-    },
-    setTrFor(id, o) {
-      const s = SONGS[IX[id]];
-      if (s) {
-        setTr2(s, o);
-        render2();
-      }
-    },
-    render() {
-      SONGS.length && render2();
-    },
-    labels: { MOOD, OCC, GENRE, DIFF },
-    tools: { CHORD_OK, NOTES, NIDX, parseChord: parseChord2, diffOf: diffOf2, renderOrig: (s) => renderOrig2(s), keyName: (i, m) => m ? NOTES[i].toLowerCase() + "-Moll" : NOTES[i] + "-Dur" },
-    autoDiff(id) {
-      const s = SONGS[IX[id]];
-      return s ? diffOf2(s.lines).diff : 1;
-    },
-    updateSong(id, patch) {
-      const s = SONGS[IX[id]];
-      if (!s) return;
-      for (const k in patch) {
-        if (patch[k] === null) delete s[k];
-        else s[k] = patch[k];
-      }
-      prep2(SONGS);
-      render2();
-      drawFilters2();
-      drawBk2();
-    }
-  };
-  (async () => {
-    var _a, _b;
-    let list;
-    try {
-      const prog = (t) => {
-        $("view").firstElementChild && ($("view").firstElementChild.textContent = t);
-      };
-      if (window.SONGBOOK_SOURCE) list = await window.SONGBOOK_SOURCE.load(prog);
-      else {
-        const res = await fetch("songs.json");
-        const total = +res.headers.get("Content-Length") || 0;
-        const rd = res.body.getReader();
-        const parts = [];
-        let got = 0;
-        for (; ; ) {
-          const { done, value } = await rd.read();
-          if (done) break;
-          parts.push(value);
-          got += value.length;
-          prog(`Lieder werden geladen … ${Math.round(got / 1024)} KB` + (total ? ` von ${Math.round(total / 1024)} KB` : ""));
-        }
-        list = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
-      }
-    } catch (e) {
-      $("view").innerHTML = "<p>" + esc(e && e.userMessage || "Die Lieder konnten nicht geladen werden. Bitte Seite neu laden.") + "</p>";
-      return;
-    }
-    if (!list || !list.length) {
-      $("view").innerHTML = "<p>Keine Lieder gefunden.</p>";
-      return;
-    }
-    prep2(list);
-    const k = SONGS.findIndex((s) => s.id === S.id);
-    S.idx = k >= 0 ? k : 0;
-    render2();
-    drawBk2();
-    setSpeed2(0);
-    (_b = (_a = HK()).ready) == null ? void 0 : _b.call(_a);
-  })();
+  careMode=false;
+  toast(careSeen.size?'Alles durch, es fehlt nichts mehr.':'Alle Karten sind vollständig gepflegt.');
+}
+$('#care').addEventListener('click',()=>{careMode=true;careSeen=new Set();nextCare()});
+const endCare=()=>{careMode=false;dlg.close()};
+$('#f-x').addEventListener('click',endCare);
+dlg.addEventListener('cancel',()=>{careMode=false});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('#seed').addEventListener('click',()=>{
+  $('#seed').disabled=true;
+  SEED.forEach((t,i)=>{const c={id:uid(),title:t,desc:'',phase:'backlog',pos:i,img:null};cards.push(c);save(c)});
+  render();toast('Startset im Backlog');
+});
+
+/* Practice */
+const pdlg=$('#pdlg'),flip=$('#flip');let pool=[],pi=0;
+function showCard(){
+  const c=pool[pi];if(!c)return;
+  flip.classList.remove('on');
+  $('#pinfo').textContent=`${pi+1} / ${pool.length}`;
+  $('#ff').innerHTML=`<h3>${esc(c.title)}</h3><span class="hint">Zum Umdrehen tippen</span>`;
+  $('#fb').innerHTML=`<div class="th">${thumb(c)}</div>${HAND[c.hand]?`<span class="chip">${HAND[c.hand]}</span>`:''}<p>${c.desc?esc(c.desc):'Noch keine Beschreibung.'}</p>`;
+  $('#p-prev').disabled=pi===0;$('#p-next').disabled=pi>=pool.length-1;
+}
+$('#practice').addEventListener('click',()=>{
+  const tr=cards.filter(c=>c.phase==='fokus'||c.phase==='training');
+  pool=(tr.length?tr:cards).slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  if(!pool.length){toast('Legt zuerst Karten an');return}
+  pi=0;showCard();pdlg.showModal();flip.focus();
+});
+flip.addEventListener('click',()=>flip.classList.toggle('on'));
+const go=n=>{if(n>=0&&n<pool.length){pi=n;showCard()}};
+$('#p-prev').addEventListener('click',()=>go(pi-1));
+$('#p-next').addEventListener('click',()=>go(pi+1));
+pdlg.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')go(pi-1);else if(e.key==='ArrowRight')go(pi+1);
+  else if((e.key===' '||e.key==='Enter')&&e.target===flip){e.preventDefault();flip.classList.toggle('on')}
+});
+$('#p-close').addEventListener('click',()=>pdlg.close());
+
+/* Connect (Supabase) */
+render();
+const timer=setTimeout(()=>{if(!loaded)status.textContent='Die Datenbank antwortet gerade nicht. Seite bitte später neu laden.'},10000);
+const rowToCard=r=>({id:r.id,title:String(r.title||'Ohne Titel'),desc:r.description||'',phase:r.phase||'backlog',pos:Number(r.position)||0,img:r.image_url||null,counts:{...(r.counts||{})},hand:r.hand||null,first:r.first_shown||null});
+async function reload(){
+  const {data,error}=await db.from('cards').select('*');
+  clearTimeout(timer);loaded=true;
+  if(error){console.error(error);status.textContent='Lernstand konnte nicht geladen werden.';render();return}
+  cards=(data||[]).map(rowToCard);
+  status.textContent='Live verbunden. Änderungen sehen alle sofort.';
+  if(drag&&drag.on)pending=true;else render();
+}
+let rt;
+if(!window.supabase||!window.supabase.createClient){clearTimeout(timer);loaded=true;status.textContent='Die Datenbank-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu laden.';render()}
+else{
+  db=window.supabase.createClient(SB_URL,SB_KEY);
+  assets={upload:async blob=>{
+    const path=uid()+'.jpg';
+    const {error}=await db.storage.from('bilder').upload(path,blob,{contentType:blob.type||'image/jpeg'});
+    if(error)throw error;
+    return db.storage.from('bilder').getPublicUrl(path).data.publicUrl;
+  }};
+  reload();
+  db.channel('cards-live').on('postgres_changes',{event:'*',schema:'public',table:'cards'},()=>{clearTimeout(rt);rt=setTimeout(reload,250)}).subscribe();
+  addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload()});
+}
 }
 </script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
